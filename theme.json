@@ -1,0 +1,8 @@
+{
+  "id": "canvas",
+  "name": "Canvas",
+  "version": "0.1.0-alpha",
+  "description": "The default WebifyCMS theme.",
+  "layout": "main",
+  "serviceProvider": "Webify\\Canvas\\Provider\\Service"
+}

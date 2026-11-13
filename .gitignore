@@ -1,0 +1,25 @@
+# phpstorm project files
+/.idea
+
+# vscode project files
+/.vscode
+
+# windows thumbnail cache
+Thumbs.db
+
+# composer
+/vendor/
+composer.phar
+composer.local.json
+composer.local.lock
+
+# Mac DS_Store Files
+.DS_Store
+
+# ignores the cache files
+.php-cs-fixer.cache
+/.phpunit.cache
+
+# `assets/` is the theme's source, not build output: it is committed as-is, so it
+# is deliberately NOT ignored. That includes the vendored Alpine ESM build under
+# `assets/vendor/` and the icon sprite under `assets/static/`.
