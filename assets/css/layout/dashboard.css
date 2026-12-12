@@ -1,0 +1,78 @@
+/*
+ * The dashboard page: a title block, four figures, then a wide column and a
+ * narrow one. Below 68rem the two columns stack.
+ */
+
+.canvas-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2vw, 1.9rem);
+    padding-block-start: var(--canvas-space-2);
+}
+
+.canvas-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--canvas-space-4);
+}
+
+.canvas-page-head__title {
+    margin-block: var(--canvas-space-1) var(--canvas-space-2);
+    font-size: var(--canvas-text-3xl);
+    font-weight: var(--canvas-weight-bold);
+    line-height: var(--canvas-leading-tight);
+    letter-spacing: -0.03em;
+}
+
+.canvas-page-head__greeting {
+    color: var(--canvas-accent);
+}
+
+.canvas-page-head__lead {
+    max-width: 42rem;
+    color: var(--canvas-text-muted);
+}
+
+.canvas-page-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--canvas-space-2);
+}
+
+.canvas-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    gap: clamp(0.85rem, 1.4vw, 1.25rem);
+}
+
+.canvas-dashboard__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(0.85rem, 1.4vw, 1.25rem);
+}
+
+.canvas-column {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.85rem, 1.4vw, 1.25rem);
+    min-width: 0;
+}
+
+@media (max-width: 68rem) {
+    .canvas-dashboard__columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 32rem) {
+    .canvas-page-head__actions {
+        width: 100%;
+    }
+
+    .canvas-page-head__actions .canvas-btn {
+        flex: 1;
+    }
+}
