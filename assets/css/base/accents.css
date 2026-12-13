@@ -6,66 +6,66 @@
  * The colours are set once here, so changing a hue is a one-line edit.
  */
 
-[data-accent="indigo"] {
+[data-accent='indigo'] {
     --canvas-tint: var(--canvas-accent);
     --canvas-tint-soft: var(--canvas-accent-soft);
-    --canvas-tint-strong: rgba(79, 95, 217, 0.26);
+    --canvas-tint-strong: rgb(79, 95, 217, 0.26);
 }
 
-:root[data-theme="dark"] [data-accent="indigo"] {
-    --canvas-tint-strong: rgba(142, 160, 240, 0.28);
+:root[data-theme='dark'] [data-accent='indigo'] {
+    --canvas-tint-strong: rgb(142, 160, 240, 0.28);
 }
 
-[data-accent="violet"] {
+[data-accent='violet'] {
     --canvas-tint: #7c6fd6;
-    --canvas-tint-soft: rgba(124, 111, 214, 0.12);
-    --canvas-tint-strong: rgba(124, 111, 214, 0.24);
+    --canvas-tint-soft: rgb(124, 111, 214, 0.12);
+    --canvas-tint-strong: rgb(124, 111, 214, 0.24);
 }
 
-[data-accent="cyan"] {
+[data-accent='cyan'] {
     --canvas-tint: #4f8ea3;
-    --canvas-tint-soft: rgba(79, 142, 163, 0.12);
-    --canvas-tint-strong: rgba(79, 142, 163, 0.24);
+    --canvas-tint-soft: rgb(79, 142, 163, 0.12);
+    --canvas-tint-strong: rgb(79, 142, 163, 0.24);
 }
 
-[data-accent="sky"] {
+[data-accent='sky'] {
     --canvas-tint: #5a86b8;
-    --canvas-tint-soft: rgba(90, 134, 184, 0.12);
-    --canvas-tint-strong: rgba(90, 134, 184, 0.24);
+    --canvas-tint-soft: rgb(90, 134, 184, 0.12);
+    --canvas-tint-strong: rgb(90, 134, 184, 0.24);
 }
 
-[data-accent="emerald"] {
+[data-accent='emerald'] {
     --canvas-tint: #4f8f7a;
-    --canvas-tint-soft: rgba(79, 143, 122, 0.12);
-    --canvas-tint-strong: rgba(79, 143, 122, 0.24);
+    --canvas-tint-soft: rgb(79, 143, 122, 0.12);
+    --canvas-tint-strong: rgb(79, 143, 122, 0.24);
 }
 
-[data-accent="amber"] {
+[data-accent='amber'] {
     --canvas-tint: #b0884a;
-    --canvas-tint-soft: rgba(176, 136, 74, 0.12);
-    --canvas-tint-strong: rgba(176, 136, 74, 0.24);
+    --canvas-tint-soft: rgb(176, 136, 74, 0.12);
+    --canvas-tint-strong: rgb(176, 136, 74, 0.24);
 }
 
-[data-accent="orange"] {
+[data-accent='orange'] {
     --canvas-tint: #c07a52;
-    --canvas-tint-soft: rgba(192, 122, 82, 0.12);
-    --canvas-tint-strong: rgba(192, 122, 82, 0.24);
+    --canvas-tint-soft: rgb(192, 122, 82, 0.12);
+    --canvas-tint-strong: rgb(192, 122, 82, 0.24);
 }
 
-[data-accent="rose"] {
+[data-accent='rose'] {
     --canvas-tint: #b86f84;
-    --canvas-tint-soft: rgba(184, 111, 132, 0.12);
-    --canvas-tint-strong: rgba(184, 111, 132, 0.24);
+    --canvas-tint-soft: rgb(184, 111, 132, 0.12);
+    --canvas-tint-strong: rgb(184, 111, 132, 0.24);
 }
 
-[data-accent="slate"] {
+[data-accent='slate'] {
     --canvas-tint: #6f7f93;
-    --canvas-tint-soft: rgba(111, 127, 147, 0.12);
-    --canvas-tint-strong: rgba(111, 127, 147, 0.24);
+    --canvas-tint-soft: rgb(111, 127, 147, 0.12);
+    --canvas-tint-strong: rgb(111, 127, 147, 0.24);
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) [data-accent="indigo"] {
-        --canvas-tint-strong: rgba(142, 160, 240, 0.28);
+    :root:not([data-theme]) [data-accent='indigo'] {
+        --canvas-tint-strong: rgb(142, 160, 240, 0.28);
     }
 }

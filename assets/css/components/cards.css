@@ -1,0 +1,60 @@
+/*
+ * The glass card every block on the page sits in. The card also carries a
+ * faint diagonal sheen, which is what stops a large translucent panel from
+ * looking flat.
+ */
+
+.canvas-card {
+    position: relative;
+    padding: clamp(1.05rem, 1.8vw, 1.55rem);
+    border-radius: var(--canvas-radius-xl);
+    overflow: hidden;
+}
+
+.canvas-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--canvas-gradient-sheen);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.canvas-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.canvas-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--canvas-space-3);
+    margin-block-end: var(--canvas-space-4);
+}
+
+.canvas-card__title {
+    font-size: var(--canvas-text-lg);
+    font-weight: var(--canvas-weight-semibold);
+    line-height: var(--canvas-leading-snug);
+    letter-spacing: -0.01em;
+}
+
+.canvas-card__sub {
+    margin-block-start: 0.15rem;
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-soft);
+}
+
+.canvas-card__link {
+    font-size: var(--canvas-text-sm);
+    font-weight: var(--canvas-weight-semibold);
+    color: var(--canvas-accent);
+    transition: color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-card__link:hover {
+    color: var(--canvas-accent-strong);
+}

@@ -1,0 +1,159 @@
+/*
+ * The full-screen app drawer: a blurred scrim, then one large glass panel
+ * holding every module.
+ *
+ * The panel is a column, and the scrolling middle area centres its contents
+ * with auto margins. A single module therefore sits in the middle; adding
+ * more grows the block outward, and once it is taller than the panel it
+ * scrolls instead of being clipped.
+ */
+
+.canvas-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--canvas-z-drawer);
+    display: none;
+    place-items: center;
+    padding: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+/*
+ * The drawer is hidden with `display` rather than removed from the page, so
+ * the open/close state stays a single class and nothing has to be rebuilt.
+ */
+.canvas-drawer.is-open {
+    display: grid;
+}
+
+.canvas-drawer__scrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--canvas-scrim);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: canvas-fade-in var(--canvas-duration) var(--canvas-ease) both;
+}
+
+.canvas-drawer__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, 72rem);
+    max-block-size: min(100%, 52rem);
+    overflow: hidden;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-2xl);
+    background-color: var(--canvas-glass-bg-strong);
+    box-shadow: var(--canvas-shadow-pop);
+    animation: canvas-drawer-in var(--canvas-duration-slow) var(--canvas-ease) both;
+}
+
+@keyframes canvas-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes canvas-drawer-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+}
+
+.canvas-drawer__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--canvas-space-4);
+    padding: clamp(1rem, 2vw, 1.6rem) clamp(1.1rem, 2.2vw, 1.9rem) var(--canvas-space-3);
+}
+
+.canvas-drawer__title {
+    margin-block-start: 0.15rem;
+    font-size: var(--canvas-text-2xl);
+    font-weight: var(--canvas-weight-bold);
+    line-height: var(--canvas-leading-tight);
+    letter-spacing: -0.025em;
+}
+
+.canvas-drawer__lead {
+    margin-block-start: var(--canvas-space-1);
+    font-size: var(--canvas-text-sm);
+    color: var(--canvas-text-muted);
+}
+
+.canvas-drawer__search {
+    padding-inline: clamp(1.1rem, 2.2vw, 1.9rem);
+}
+
+.canvas-drawer__body {
+    flex: 1;
+    display: flex;
+    min-block-size: 0;
+    padding: clamp(1.1rem, 2.4vw, 2rem) clamp(1rem, 2.2vw, 1.9rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /*
+     * Reserving the scrollbar on both sides keeps the module grid centred
+     * when the list is long enough to scroll.
+     */
+    scrollbar-gutter: stable both-edges;
+}
+
+.canvas-drawer__empty {
+    margin: auto;
+    max-inline-size: 24rem;
+    padding: var(--canvas-space-6);
+    text-align: center;
+    color: var(--canvas-text-muted);
+}
+
+.canvas-drawer__empty .canvas-icon {
+    margin-inline: auto;
+    margin-block-end: var(--canvas-space-3);
+    color: var(--canvas-text-soft);
+}
+
+.canvas-drawer__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--canvas-space-2);
+    padding: var(--canvas-space-3) clamp(1.1rem, 2.2vw, 1.9rem);
+    border-block-start: 1px solid var(--canvas-border);
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-soft);
+}
+
+.canvas-drawer__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--canvas-space-2);
+}
+
+.canvas-drawer__key {
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-sm);
+    font-family: var(--canvas-font-mono);
+    font-size: 0.68rem;
+    color: var(--canvas-text-muted);
+    background-color: var(--canvas-glass-bg-soft);
+}
+
+@media (max-width: 48rem) {
+    .canvas-drawer {
+        padding: 0;
+    }
+
+    .canvas-drawer__panel {
+        inline-size: 100%;
+        max-block-size: 100%;
+        block-size: 100%;
+        border-radius: 0;
+        border-inline: 0;
+        border-block: 0;
+    }
+}

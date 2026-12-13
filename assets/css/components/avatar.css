@@ -1,0 +1,20 @@
+/*
+ * The profile picture. It is round, and the thin ring keeps it from merging
+ * into a glass surface behind it.
+ */
+
+.canvas-avatar {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow:
+        0 0 0 2px var(--canvas-glass-bg-strong),
+        0 0 0 3px var(--canvas-border);
+}
+
+.canvas-avatar--lg {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+}

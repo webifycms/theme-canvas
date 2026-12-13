@@ -1,0 +1,37 @@
+/*
+ * Icons are drawn inside the page as symbols and shown through `<use>`. One
+ * rule gives every icon the same line style, so a new symbol needs no
+ * attributes of its own.
+ */
+
+.canvas-icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.canvas-icon--xs {
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    stroke-width: 2;
+}
+
+.canvas-icon--sm {
+    inline-size: 1rem;
+    block-size: 1rem;
+}
+
+.canvas-icon--lg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+}
+
+.canvas-icon--xl {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+}

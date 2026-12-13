@@ -1,14 +1,9 @@
 # Configuration
 
 A Canvas theme is its `theme.json` — the manifest is the single source of
-theme truth. The kernel reads it once when the application resolves the
-theme, and exposes it to PHP as a read-only
-`Webify\Base\Infrastructure\Service\Theme\Config`: a key-value reader with
-dot-notation support.
+theme truth. The kernel reads it once when the application resolves the theme.
 
 ## `theme.json`
-
-The full Canvas manifest:
 
 ```json
 {
@@ -16,23 +11,41 @@ The full Canvas manifest:
     "name": "Canvas",
     "version": "0.1.0-alpha",
     "description": "The default WebifyCMS theme.",
-    "layout": "main",
-    "serviceProvider": "Webify\\Canvas\\Provider\\Service"
+    "layouts": [
+        {
+            "identifier": "default",
+            "label": "Default",
+            "file": "layouts/default.html",
+            "regions": ["content"],
+            "templateTypes": ["page", "home"],
+            "default": true
+        },
+        {
+            "identifier": "admin",
+            "label": "Administration",
+            "file": "layouts/admin.html",
+            "regions": ["content"],
+            "templateTypes": ["dashboard", "administration"],
+            "requiredData": ["year"],
+            "default": false
+        }
+    ]
 }
 ```
 
-| Key | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | **Required.** The theme identifier, e.g. `canvas` — the value the application config names, and the id that names the theme's published assets directory. |
-| `name` | `string` | **Required.** Display name. |
-| `version` | `string` | Semantic version of the theme — and of the [UI contract](../ui-contract.md) it publishes. |
-| `description` | `string` | Short human-readable description. |
-| `layout` | `string` | The theme's declared layout, resolved from the fixed `layouts/` folder inside the theme (`main` → `layouts/main.php`). |
-| `serviceProvider` | `string` | Optional FQCN of a `Contract\Provider\ServiceInterface` class the theme contributes to the container, constructed with no arguments. An unresolvable class fails loudly at boot. |
+| Key           | Type     | Description                                                                                                                                               |
+| ------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | `string` | **Required.** The theme identifier. The application selects the theme by this value.                                                                      |
+| `name`        | `string` | **Required.** Display name.                                                                                                                               |
+| `version`     | `string` | Theme version (and the version of the [UI contract](../ui-contract.md) it publishes).                                                                     |
+| `description` | `string` | Short human-readable description.                                                                                                                         |
+| `layouts`     | `list`   | The layouts this theme offers. Each entry names an identifier, the layout file under `templates/`, the regions it exposes, and whether it is the default. |
 
-There is **no `vite` section** and no other build declaration. A theme's assets
-are simply its `assets/` directory, discovered at the conventional path; a theme
-that ships none declares none. See [assets](../development/assets.md).
+The theme contributes **no PHP**. There is no `serviceProvider` and no
+renderer class in the theme. Templates are plain HTML rendered by the kernel.
+
+There is no build declaration. A theme's assets are its `assets/` directory,
+discovered at the conventional path. See [assets](../development/assets.md).
 
 ## Configuring the theme
 
@@ -46,32 +59,22 @@ The application names the theme by its manifest `id` (Canvas is the default):
 ```
 
 The kernel locates the id under the application's themes directory by reading
-each `theme.json` and matching its `id`, so a theme directory's name need not
-match the id. A directory path works as a configured value too.
-
-## Reading the manifest
-
-Within PHP, the manifest is available through the theme contract:
-
-```php
-$layout = $theme->getConfig()->get('layout', 'main');
-```
-
-Values support dot-notation.
+each `theme.json` and matching its `id`. A directory path also works.
 
 ## Assets
 
-Canvas ships its front-end under `assets/`, discovered at the conventional path
-and published by `php bin/console assets:publish` into
-`public/assets/<hash>/`, where `<hash>` derives from the theme id alone. Entry
-points are referenced from templates by **name**, never by a hard-coded path:
+Canvas ships its front-end under `assets/`. Publish it with:
 
-- `css/style.css` — the base layer: tokens, the classless element base and the
-  component vocabulary.
-- `css/admin.css` — the admin shell's layout, joining the same `@layer canvas`.
-- `js/app.js` — Alpine, loaded as a native ES module.
-- `vendor/alpine.esm.js` — the vendored Alpine build, mapped to the bare
-  specifier `alpinejs` by `assets/assets.php`.
+```bash
+php bin/console assets:publish
+```
 
-See [assets](../development/assets.md) for the pipeline and the import map, and
-[the UI contract](../ui-contract.md) for what the stylesheets actually declare.
+The import map is declared in `assets/imports.json`. The kernel injects it into
+the finished page; templates do not print it.
+
+- `css/main.css` — the one stylesheet entry; it imports the layered partials.
+- `js/main.js` — the admin module entry.
+- `js/vendor/alpine.esm.js` — the vendored Alpine build, mapped to the bare
+  specifier `alpinejs` by `assets/imports.json`.
+
+See [assets](../development/assets.md) and [the UI contract](../ui-contract.md).

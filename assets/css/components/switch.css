@@ -1,0 +1,69 @@
+/*
+ * The light/dark switch. Both icons are always in the track; the round thumb
+ * slides over the active one, so the current mode is visible without a label.
+ */
+
+.canvas-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    inline-size: 4.4rem;
+    block-size: 2.3rem;
+    flex-shrink: 0;
+    padding: 0 0.25rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-full);
+    background-color: var(--canvas-glass-bg-soft);
+    box-shadow: var(--canvas-glass-inner);
+    transition: border-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-switch:hover {
+    border-color: var(--canvas-border-strong);
+}
+
+.canvas-switch:focus-visible {
+    outline: 2px solid var(--canvas-ring);
+    outline-offset: 2px;
+}
+
+.canvas-switch__icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
+    color: var(--canvas-text-soft);
+    transition: color var(--canvas-duration) var(--canvas-ease);
+}
+
+.canvas-switch__icon .canvas-icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+}
+
+.canvas-switch__thumb {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    z-index: 0;
+    inline-size: calc(50% - 3px);
+    block-size: calc(100% - 6px);
+    border-radius: var(--canvas-radius-full);
+    background-color: var(--canvas-accent);
+    box-shadow: 0 2px 6px -2px rgb(17, 24, 39, 0.35);
+    transition: transform var(--canvas-duration) var(--canvas-ease-spring);
+}
+
+.canvas-switch[aria-checked='true'] .canvas-switch__thumb {
+    transform: translateX(100%);
+}
+
+/* The icon under the thumb is drawn white so it stays legible. */
+.canvas-switch[aria-checked='false'] .canvas-switch__icon--sun,
+.canvas-switch[aria-checked='true'] .canvas-switch__icon--moon {
+    color: #fff;
+}

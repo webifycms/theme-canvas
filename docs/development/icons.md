@@ -1,68 +1,59 @@
 # Icons
 
-Canvas ships a small **SVG sprite** instead of an icon font: only the icons the
-theme actually uses, as `<symbol>` definitions in a single file,
-`assets/static/icons/sprite.svg`. The file is committed as-is — there is no build
-script and nothing to regenerate.
+Canvas ships a small **inline SVG sprite**: only the icons the theme uses, as
+`<symbol>` definitions in `templates/partials/icons.html`. The partial is
+committed as-is — there is no build script and no external sprite file.
 
 ## Why a sprite
 
-- A handful of icons is all that is needed, so a font carrying thousands of
-  glyphs would waste bandwidth.
+- A handful of icons is all that is needed, so an icon font carrying thousands
+  of glyphs would waste bandwidth.
 - SVG renders crisply at any size and is styled with `currentColor` and the
   `.canvas-icon` class, not font metrics.
+- Inlining the symbols avoids a second request and avoids external `<use>`
+  references, which Safari does not resolve reliably.
 
 ## How it is used
 
-The icons are Bootstrap Icons. Each one is a `<symbol>` with an `id`:
+The symbols are Bootstrap Icons, each with an `icon-`-prefixed `id`:
 
 ```html
-<symbol id="grid" viewBox="0 0 16 16"><path fill="currentColor" …/></symbol>
+<symbol id="icon-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.6-3.6" />
+</symbol>
 ```
 
-The sprite is referenced by **fragment**, and the shell that uses it inlines the
-definitions into the document. The admin shell reads the published sprite and
-emits its symbols once, so the rest of the document can reference them with no
-request and no cross-source call:
+Both layouts include the sprite once:
 
 ```html
-<svg class="canvas-icon" aria-hidden="true"><use href="#grid"/></svg>
+<template data-webify-include="icons"></template>
+```
+
+The kernel replaces that template with the partial's symbols, so the rest of the
+document can reference them by fragment:
+
+```html
+<svg class="canvas-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
 ```
 
 `.canvas-icon` is a `1.25rem` square that inherits `currentColor`, so an icon
-takes the colour of its surrounding text.
-
-> The sprite is **not** referenced as an external file
-> (`<use href="/assets/…/sprite.svg#grid">`). Safari does not reliably resolve
-> external `<use>` references, which is why the shell inlines the definitions
-> instead.
+takes the colour of its surrounding text. Size modifiers are
+`.canvas-icon--xs`, `--sm`, `--lg` and `--xl`.
 
 ## Adding an icon
 
-The sprite is a static subset. To add one:
+1. Find the icon in the Bootstrap Icons collection.
+2. Add a `<symbol id="icon-your-name" viewBox="0 0 24 24">…</symbol>` to
+   `templates/partials/icons.html`, matching the shape of the existing entries.
+   Keep the `icon-` prefix so template references stay unambiguous.
+3. Reference it with `<use href="#icon-your-name"></use>`.
+4. No publish step is needed: the sprite is a template partial, not a published
+   asset, so the next render picks it up.
 
-1. Find the icon in the Bootstrap Icons collection (the name **without** the
-   `bi-` prefix, e.g. `alert-circle`).
-2. Add a `<symbol id="alert-circle" viewBox="0 0 16 16">…</symbol>` to
-   `assets/static/icons/sprite.svg`, matching the shape and `fill="currentColor"`
-   of the existing entries. The paths come from the upstream collection.
-3. Reference it with `<use href="#alert-circle"/>`.
-4. Run `php bin/console assets:publish` from `app/` so the change reaches the
-   published copy.
+## JavaScript
 
-There is no `npm run build:icons` — that script was part of the removed bundler
-pipeline.
-
-## The `window.icon()` helper
-
-`app.js` exposes a small helper for icons used from JavaScript:
-
-```js
-window.icon('articles');                 // => <svg class="canvas-icon" …>…</svg>
-window.icon('articles', 'canvas-icon');  // override the classes
-```
-
-It maps semantic names (`dashboard`, `articles`, `pages`, `media`, `users`,
-`settings`) to sprite ids and produces the same `<use>` markup the templates use.
-Because it renders a **fragment** reference, it resolves only where the sprite
-has been inlined — the admin shell does that; the public layout does not.
+There is no icon helper any more. The old `window.icon()` function and the
+external sprite belonged to the removed `app.js`; icons are markup only. The
+`APPS` list in `assets/js/core/apps.js` names an icon per module, and the
+templates render it with the same `<use>` markup.

@@ -1,96 +1,88 @@
 # Assets
 
-Canvas ships its front-end as **plain files**: hand-written CSS, plain ES modules
-and one vendored library. There is no bundler, no `package.json` and no build
-step, and the framework requires no Node toolchain at any point.
+Canvas ships its front-end as **plain files**: hand-written CSS, plain ES
+modules and one vendored library. There is no bundler and no build step, and
+nothing is generated before publishing.
 
-Everything lives under `assets/` in the theme package:
+Everything lives under `assets/`:
 
 ```
 assets/
-├── assets.php                 # the import map (never published)
+├── imports.json               # the import map (read from source, never published)
 ├── css/
-│   ├── style.css              # the base layer: tokens, element base, components
-│   └── admin.css              # the admin shell, joining the same layer
+│   ├── main.css               # the one stylesheet entry; declares the layers
+│   ├── base/                  # tokens, themes, reset, typography, accents
+│   ├── layout/                # shell, topbar, dashboard, public
+│   ├── components/            # the canvas-* vocabulary
+│   └── utilities.css
 ├── js/
-│   └── app.js                 # Alpine + the admin shell's behaviour
-├── static/
-│   └── icons/sprite.svg       # the icon sprite, committed as-is
-└── vendor/
-    └── alpine.esm.js          # vendored Alpine ESM build
+│   ├── main.js                # the module entry
+│   ├── components/            # Alpine stores and behaviours
+│   ├── core/                  # helpers (apps list, chart, focus, keyboard, scroll)
+│   └── vendor/alpine.esm.js
+└── img/
 ```
 
-`assets.php` is executable PHP and is never mirrored into the web root. Every
-other file is published as-is.
+`imports.json` is read from the source folder and is never copied into
+`public/assets/`.
+
+## The stylesheet
+
+The HTML links `assets/css/main.css` and nothing else. That file owns the layer
+order and imports each partial into its layer:
+
+```css
+@layer tokens, base, layout, components, utilities;
+
+@import url('base/tokens.css') layer(tokens);
+@import url('base/reset.css') layer(base);
+...
+@import url('utilities.css') layer(utilities);
+```
+
+The order is fixed once, so a rule in `utilities` always beats a rule in
+`components`, no matter which file it lives in. Adding a component means adding
+a file and one `@import` line under the right layer — see
+[the UI contract](../ui-contract.md#how-the-stylesheet-is-built).
+
+`@import` is a real browser import, not a build step. Every imported file is
+fetched separately, in development and production alike.
 
 ## How a file reaches the browser
 
-1. **Publish.** `php bin/console assets:publish` copies each owner's source
-   directory to `public/assets/<hash>/`. `<hash>` is derived from the owner id —
-   for Canvas, `canvas` — so the directory is stable across asset edits and
-   version bumps.
-2. **Reference.** A template calls `$view->asset()` (a URL) or
-   `$view->assetEntrypoint()` (a complete `<link>` or `<script>` tag).
-3. **Revalidate.** Entry-point URLs carry a content hash as `?v=…`, so a changed
-   file gets a new URL.
+1. **Publish.** From the app run `php bin/console assets:publish`. Each owner's
+   `assets/` directory is copied to `public/assets/<owner-directory>/...`.
+2. **Reference.** In HTML templates, write normal static references such as
+   `assets/css/main.css` or `assets/js/main.js`. The kernel rewrites each
+   `assets/...` reference to the published URL for the package that owns the
+   template.
+3. **Revalidate.** Each rewritten URL carries `?v=<content hash>`, so a changed
+   file is fetched again. The published directory itself is named from the
+   **owner id alone** (`crc32` of the id), so an upgrade updates the same
+   directory instead of leaving an orphan behind.
 
-Publishing is **not** on the request path: the application does zero filesystem
-work at bootstrap by design. A deployment that skips `assets:publish` serves only
-what an earlier publish left behind.
-
-## The asset ladder
-
-`asset()` and `assetEntrypoint()` take an asset name, never a provider. Unpinned,
-a name walks the ladder and commits to the first owner that actually publishes
-the file:
-
-> application → active theme → default theme → configured extensions
-
-So the application overrides the theme, and the theme overrides every extension.
-Pinned, `owner:path` names one owner and resolves there only:
-
-```php
-<?= $view->assetEntrypoint('css/style.css'); ?>            // any owner on the ladder
-<?= $view->assetEntrypoint('canvas:css/style.css'); ?>     // Canvas only
-<?= $view->assetEntrypoint('webifycms-admin:js/dashboard.js'); ?>
-```
-
-An unknown owner id raises `AssetProviderNotFoundException`; a missing file in a
-known owner raises `AssetNotFoundException`. Neither falls back to another owner
-shipping the same path.
-
-Canvas's own layouts use **unpinned** names, so the application can replace the
-theme's chrome by shipping the same logical path.
+Publishing is an explicit step, not request-time work. If assets were never
+published, the browser will not find them.
 
 ## The import map
 
-Bare specifiers do not exist in a browser; something has to map them to URLs.
-Canvas declares its own in `assets/assets.php`:
+Bare module names need a map in the browser. Canvas declares its map in
+`assets/imports.json`:
 
-```php
-return [
-    'imports' => [
-        'alpinejs' => 'vendor/alpine.esm.js',
-    ],
-];
+```json
+{
+    "imports": {
+        "alpinejs": "js/vendor/alpine.esm.js"
+    }
+}
 ```
 
-The kernel reads each owner's file from its **source** directory, resolves every
-target through the same pipeline as `asset()`, and merges the maps in ladder
-order — first declaration wins, so the application can remap what the theme
-declared.
+The kernel reads every owner's `imports.json` from source, resolves targets
+through the normal asset pipeline, merges them (application first, then active
+theme, default theme, extensions), and injects one `<script type="importmap">`
+into the finished document. Templates do not print the map.
 
-The layout emits the merged map:
-
-```php
-<?= $view->importMap(); ?>
-```
-
-which renders a single `<script type="importmap">` (or nothing, when no owner
-declares one). It must be parsed before any module that needs it, so the layout
-puts it in `<head>`, ahead of the module script at the end of `<body>`.
-
-That is what lets `app.js` — a file no bundler has ever seen — begin with:
+This is what lets `assets/js/main.js` do:
 
 ```js
 import Alpine from 'alpinejs';
@@ -98,50 +90,37 @@ import Alpine from 'alpinejs';
 
 ## Vendoring a dependency
 
-Vendoring is deliberate file placement, not a toolchain:
+1. Put the library's ESM file in `assets/` (for example `js/vendor/`).
+2. Add a bare specifier in `assets/imports.json`.
+3. Import it by that specifier from a module.
 
-1. Download the library's ESM build into `assets/vendor/`.
-2. Add a bare specifier for it in `assets/assets.php`.
-3. `import` it by that specifier.
-
-The Alpine build in `assets/vendor/alpine.esm.js` is exactly this: upstream's
-`module.esm.js`, committed as-is. Its licence and origin are worth recording
-alongside it when you add another.
-
-**Limitation.** Modules imported *by* a vendored module are not individually
-versioned; only the entry point URI carries the content hash. Browsers resolve
-nested imports against the module's own URL, which is stable, so a changed nested
-file can be served from cache until it is revalidated. This is accepted — it is
-the same trade a bundler makes silently — and is revisited only on evidence.
+Only the mapped entry points need to be declared. Nested imports resolve
+relative to the module file.
 
 ## Entry points Canvas loads
 
-| Entry | File | Emitted as |
-| --- | --- | --- |
-| Public stylesheet | `css/style.css` | `<link rel="stylesheet">` |
-| Admin shell stylesheet | `css/admin.css` | `<link rel="stylesheet">` |
-| Behaviour | `js/app.js` | `<script type="module">` |
+| Entry           | File                      | Used by                             |
+| --------------- | ------------------------- | ----------------------------------- |
+| Stylesheet      | `css/main.css`            | default layout, admin layout, error |
+| Admin script    | `js/main.js`              | admin layout (`type="module"`)      |
+| Vendored Alpine | `js/vendor/alpine.esm.js` | imported by `js/main.js`            |
 
-`NativeModulePipeline` renders `.css` and `.js`; any other extension is a
-`RuntimeException`, because an entry point is a stylesheet or a module by
-definition.
+The public layout and the error page load no JavaScript. The admin layout is the
+only page that needs Alpine; `js/main.js` registers the `theme` and `appDrawer`
+stores plus the `drawerPanel`, `userMenu`, `searchBox` and `dashboardPage`
+components, then starts Alpine.
 
-## Styling
+## Dev-only tooling
 
-See [the Canvas UI contract](../ui-contract.md) for the layer structure, the
-component vocabulary, the custom properties and the `data-ext` exclusion. In
-short: Canvas's CSS sits in `@layer canvas`, unlayered extension CSS beats it
-automatically, and own-design views are wrapped in `data-ext="<id>"` to start
-from a clean slate.
-
-## Verifying a change
+`package.json` and the config files next to it exist to format and lint the
+source. They are **not shipped** and are not needed to use the theme:
 
 ```bash
-composer test                 # PHPUnit
-composer analyse              # PHPStan
-composer code-check           # PHPStan + PHP-CS-Fixer (dry-run)
-php bin/console assets:publish   # run from app/ after changing assets
+npm install
+npm run format   # Prettier
+npm run lint     # Stylelint + ESLint + html-validate
+npm run check    # both, as CI runs them
 ```
 
-With `APP_ENV=development`, the application serves the theme's reference page at
-`/ui`, which renders every element, component and token in the contract.
+`assets/js/vendor/` is excluded from formatting and linting. `node_modules/` is
+ignored by git; `package-lock.json` is committed for reproducible CI installs.

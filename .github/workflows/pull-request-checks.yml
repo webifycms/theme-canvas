@@ -1,71 +1,74 @@
 name: Pull Request Checks
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
+    push:
+        branches:
+            - main
+    pull_request:
 
 jobs:
-  pr-check:
-    uses: webifycms/github/.github/workflows/pull-request-checks.yml@main
-    with:
-      php-version: '8.4'
-      composer-version: 'v2'
+    pr-check:
+        uses: webifycms/github/.github/workflows/pull-request-checks.yml@main
+        with:
+            php-version: '8.4'
+            composer-version: 'v2'
 
-  # The theme ships plain files, not build output: no bundler, no Node toolchain,
-  # and nothing to generate before the assets can be published. This job fails if
-  # that ever stops being true, which is the only way the guarantee can rot.
-  assets-are-source:
-    name: Assets are committed as plain files
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    # Formatting and linting are development-only. They never run as part of
+    # installing or publishing the theme.
+    source-checks:
+        name: Formatting and linting
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
 
-      - name: Fail if a bundler configuration reappeared
-        run: |
-          for path in package.json package-lock.json pnpm-lock.yaml yarn.lock \
-                      vite.config.js vite.config.ts webpack.config.js dist; do
-            if [ -e "$path" ]; then
-              echo "::error::$path exists — the theme's assets are plain files, not build output"
-              exit 1
-            fi
-          done
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '22'
+                  cache: npm
 
-      - name: Fail if a required asset is missing
-        run: |
-          for path in assets/assets.php \
-                      assets/css/style.css \
-                      assets/css/admin.css \
-                      assets/js/app.js \
-                      assets/static/icons/sprite.svg \
-                      assets/vendor/alpine.esm.js; do
-            if [ ! -f "$path" ]; then
-              echo "::error::$path is missing"
-              exit 1
-            fi
-          done
+            - run: npm ci
+            - run: npm run check
 
-      - name: Assert the base layer is declared once, in the stylesheet
-        run: |
-          declared=$(grep -n '^@layer canvas;$' assets/css/style.css | head -n1 | cut -d: -f1)
-          block=$(grep -n '^@layer canvas {' assets/css/style.css | head -n1 | cut -d: -f1)
-          if [ -z "$declared" ]; then
-            echo "::error::assets/css/style.css must declare '@layer canvas;'"
-            exit 1
-          fi
-          if [ -n "$block" ] && [ "$declared" -gt "$block" ]; then
-            echo "::error::'@layer canvas;' must be declared before its first rule block"
-            exit 1
-          fi
+    # The theme ships plain files, not build output: no bundler, no build step,
+    # and nothing to generate before the assets can be published. This job fails
+    # if that ever stops being true, which is the only way the guarantee can rot.
+    assets-are-source:
+        name: Assets are committed as plain files
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
 
-      - name: Assert the admin sheet does not redeclare the layer or import the base
-        run: |
-          if grep -qE '^\s*@layer canvas *;' assets/css/admin.css; then
-            echo "::error::assets/css/admin.css must not redeclare '@layer canvas;' — style.css owns it"
-            exit 1
-          fi
-          if grep -qE '^\s*@import' assets/css/admin.css; then
-            echo "::error::assets/css/admin.css must not @import style.css — the layout links both sheets"
-            exit 1
-          fi
+            - name: Fail if a bundler configuration reappeared
+              run: |
+                  for path in vite.config.js vite.config.ts webpack.config.js dist; do
+                    if [ -e "$path" ]; then
+                      echo "::error::$path exists — the theme's assets are plain files, not build output"
+                      exit 1
+                    fi
+                  done
+
+            - name: Fail if package.json grew a build script
+              run: |
+                  if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
+                    echo "::error::package.json must not define a build script; the theme ships source as-is"
+                    exit 1
+                  fi
+
+            - name: Fail if a required asset is missing
+              run: |
+                  for path in assets/imports.json \
+                              assets/css/main.css \
+                              assets/js/main.js \
+                              assets/js/vendor/alpine.esm.js; do
+                    if [ ! -f "$path" ]; then
+                      echo "::error::$path is missing"
+                      exit 1
+                    fi
+                  done
+
+            - name: Assert the layer order is declared once, in the entry stylesheet
+              run: |
+                  if ! grep -qx '@layer tokens, base, layout, components, utilities;' assets/css/main.css; then
+                    echo "::error::assets/css/main.css must declare the layer order '@layer tokens, base, layout, components, utilities;'"
+                    exit 1
+                  fi

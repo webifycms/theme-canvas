@@ -1,7 +1,7 @@
 /*
  * The named colours: what a surface, a border or an accent is, in each mode.
  *
- * The page starts light. The small script in `index.html` sets
+ * The page starts light. The small script in the admin layout sets
  * `data-theme="light|dark"` before the first paint, from the saved choice or
  * from the operating system. That attribute is the switch; everything here
  * keys off it.
@@ -22,66 +22,60 @@
 
     --canvas-accent: #4f5fd9;
     --canvas-accent-strong: #4453bf;
-    --canvas-accent-soft: rgba(79, 95, 217, 0.1);
-    --canvas-accent-contrast: #ffffff;
-    --canvas-ring: rgba(79, 95, 217, 0.45);
+    --canvas-accent-soft: rgb(79, 95, 217, 0.1);
+    --canvas-accent-contrast: #fff;
+    --canvas-ring: rgb(79, 95, 217, 0.45);
 
-    --canvas-border: rgba(17, 24, 39, 0.1);
-    --canvas-border-strong: rgba(17, 24, 39, 0.18);
+    --canvas-border: rgb(17, 24, 39, 0.1);
+    --canvas-border-strong: rgb(17, 24, 39, 0.18);
 
-    --canvas-glass-bg: rgba(255, 255, 255, 0.72);
-    --canvas-glass-bg-strong: rgba(255, 255, 255, 0.88);
-    --canvas-glass-bg-soft: rgba(255, 255, 255, 0.56);
+    --canvas-glass-bg: rgb(255, 255, 255, 0.72);
+    --canvas-glass-bg-strong: rgb(255, 255, 255, 0.88);
+    --canvas-glass-bg-soft: rgb(255, 255, 255, 0.56);
     /*
      * Menus and search results hold small text that must stay readable over
      * whatever gradient sits behind them, so they are almost opaque. Lower
      * this towards 0.8 for a more see-through menu.
      */
-    --canvas-popover-bg: rgba(255, 255, 255, 0.97);
-    --canvas-glass-border: rgba(255, 255, 255, 0.82);
-    --canvas-glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    --canvas-glass-sheen: rgba(255, 255, 255, 0.35);
+    --canvas-popover-bg: rgb(255, 255, 255, 0.97);
+    --canvas-glass-border: rgb(255, 255, 255, 0.82);
+    --canvas-glass-inner: inset 0 1px 0 rgb(255, 255, 255, 0.9);
+    --canvas-glass-sheen: rgb(255, 255, 255, 0.35);
 
     --canvas-surface-solid: #fcfcfd;
-    --canvas-input-bg: rgba(255, 255, 255, 0.72);
-    --canvas-hover: rgba(17, 24, 39, 0.045);
-    --canvas-press: rgba(17, 24, 39, 0.08);
-    --canvas-scrim: rgba(15, 23, 42, 0.3);
+    --canvas-input-bg: rgb(255, 255, 255, 0.72);
+    --canvas-hover: rgb(17, 24, 39, 0.045);
+    --canvas-press: rgb(17, 24, 39, 0.08);
+    --canvas-scrim: rgb(15, 23, 42, 0.3);
 
-    --canvas-shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04),
-        0 12px 28px -20px rgba(17, 24, 39, 0.28);
-    --canvas-shadow-pop: 0 4px 12px rgba(17, 24, 39, 0.08),
-        0 24px 56px -28px rgba(17, 24, 39, 0.35);
+    --canvas-shadow-card: 0 1px 2px rgb(17, 24, 39, 0.04), 0 12px 28px -20px rgb(17, 24, 39, 0.28);
+    --canvas-shadow-pop: 0 4px 12px rgb(17, 24, 39, 0.08), 0 24px 56px -28px rgb(17, 24, 39, 0.35);
 
     --canvas-success: #047857;
-    --canvas-success-soft: rgba(5, 150, 105, 0.1);
+    --canvas-success-soft: rgb(5, 150, 105, 0.1);
     --canvas-warning: #b45309;
-    --canvas-warning-soft: rgba(217, 119, 6, 0.1);
+    --canvas-warning-soft: rgb(217, 119, 6, 0.1);
     --canvas-danger: #dc2626;
-    --canvas-danger-soft: rgba(220, 38, 38, 0.1);
+    --canvas-danger-soft: rgb(220, 38, 38, 0.1);
 
-    --canvas-gradient-brand: linear-gradient(
-        135deg,
-        #5563d8 0%,
-        #6a6fdc 100%
-    );
+    --canvas-gradient-brand: linear-gradient(135deg, #5563d8 0%, #6a6fdc 100%);
     --canvas-gradient-sheen: linear-gradient(
         140deg,
-        rgba(255, 255, 255, 0.4) 0%,
-        rgba(255, 255, 255, 0) 55%
+        rgb(255, 255, 255, 0.4) 0%,
+        rgb(255, 255, 255, 0) 55%
     );
 
-    --canvas-orb-one: rgba(99, 112, 170, 0.12);
-    --canvas-orb-two: rgba(120, 130, 170, 0.1);
-    --canvas-orb-three: rgba(100, 125, 165, 0.08);
+    --canvas-orb-one: rgb(99, 112, 170, 0.12);
+    --canvas-orb-two: rgb(120, 130, 170, 0.1);
+    --canvas-orb-three: rgb(100, 125, 165, 0.08);
 
     --canvas-chart-line: #5563d8;
-    --canvas-chart-from: rgba(85, 99, 216, 0.22);
-    --canvas-chart-to: rgba(85, 99, 216, 0);
-    --canvas-chart-grid: rgba(17, 24, 39, 0.07);
+    --canvas-chart-from: rgb(85, 99, 216, 0.22);
+    --canvas-chart-to: rgb(85, 99, 216, 0);
+    --canvas-chart-grid: rgb(17, 24, 39, 0.07);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
     color-scheme: dark;
 
     --canvas-bg: #0f141c;
@@ -92,58 +86,52 @@
 
     --canvas-accent: #8ea0f0;
     --canvas-accent-strong: #a7b5f6;
-    --canvas-accent-soft: rgba(142, 160, 240, 0.14);
+    --canvas-accent-soft: rgb(142, 160, 240, 0.14);
     --canvas-accent-contrast: #0f141c;
-    --canvas-ring: rgba(142, 160, 240, 0.5);
+    --canvas-ring: rgb(142, 160, 240, 0.5);
 
-    --canvas-border: rgba(255, 255, 255, 0.1);
-    --canvas-border-strong: rgba(255, 255, 255, 0.18);
+    --canvas-border: rgb(255, 255, 255, 0.1);
+    --canvas-border-strong: rgb(255, 255, 255, 0.18);
 
-    --canvas-glass-bg: rgba(24, 31, 42, 0.72);
-    --canvas-glass-bg-strong: rgba(28, 36, 49, 0.88);
-    --canvas-glass-bg-soft: rgba(24, 31, 42, 0.52);
-    --canvas-popover-bg: rgba(24, 32, 45, 0.97);
-    --canvas-glass-border: rgba(255, 255, 255, 0.1);
-    --canvas-glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --canvas-glass-sheen: rgba(255, 255, 255, 0.05);
+    --canvas-glass-bg: rgb(24, 31, 42, 0.72);
+    --canvas-glass-bg-strong: rgb(28, 36, 49, 0.88);
+    --canvas-glass-bg-soft: rgb(24, 31, 42, 0.52);
+    --canvas-popover-bg: rgb(24, 32, 45, 0.97);
+    --canvas-glass-border: rgb(255, 255, 255, 0.1);
+    --canvas-glass-inner: inset 0 1px 0 rgb(255, 255, 255, 0.08);
+    --canvas-glass-sheen: rgb(255, 255, 255, 0.05);
 
     --canvas-surface-solid: #151c27;
-    --canvas-input-bg: rgba(255, 255, 255, 0.05);
-    --canvas-hover: rgba(255, 255, 255, 0.06);
-    --canvas-press: rgba(255, 255, 255, 0.1);
-    --canvas-scrim: rgba(5, 8, 14, 0.62);
+    --canvas-input-bg: rgb(255, 255, 255, 0.05);
+    --canvas-hover: rgb(255, 255, 255, 0.06);
+    --canvas-press: rgb(255, 255, 255, 0.1);
+    --canvas-scrim: rgb(5, 8, 14, 0.62);
 
-    --canvas-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
-        0 16px 36px -24px rgba(0, 0, 0, 0.65);
-    --canvas-shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.35),
-        0 28px 64px -28px rgba(0, 0, 0, 0.75);
+    --canvas-shadow-card: 0 1px 2px rgb(0, 0, 0, 0.3), 0 16px 36px -24px rgb(0, 0, 0, 0.65);
+    --canvas-shadow-pop: 0 4px 12px rgb(0, 0, 0, 0.35), 0 28px 64px -28px rgb(0, 0, 0, 0.75);
 
     --canvas-success: #34d399;
-    --canvas-success-soft: rgba(52, 211, 153, 0.12);
+    --canvas-success-soft: rgb(52, 211, 153, 0.12);
     --canvas-warning: #fbbf24;
-    --canvas-warning-soft: rgba(251, 191, 36, 0.12);
+    --canvas-warning-soft: rgb(251, 191, 36, 0.12);
     --canvas-danger: #fb7185;
-    --canvas-danger-soft: rgba(251, 113, 133, 0.12);
+    --canvas-danger-soft: rgb(251, 113, 133, 0.12);
 
-    --canvas-gradient-brand: linear-gradient(
-        135deg,
-        #7f92e6 0%,
-        #96a4ea 100%
-    );
+    --canvas-gradient-brand: linear-gradient(135deg, #7f92e6 0%, #96a4ea 100%);
     --canvas-gradient-sheen: linear-gradient(
         140deg,
-        rgba(255, 255, 255, 0.07) 0%,
-        rgba(255, 255, 255, 0) 55%
+        rgb(255, 255, 255, 0.07) 0%,
+        rgb(255, 255, 255, 0) 55%
     );
 
-    --canvas-orb-one: rgba(110, 130, 190, 0.16);
-    --canvas-orb-two: rgba(120, 130, 175, 0.12);
-    --canvas-orb-three: rgba(100, 130, 170, 0.1);
+    --canvas-orb-one: rgb(110, 130, 190, 0.16);
+    --canvas-orb-two: rgb(120, 130, 175, 0.12);
+    --canvas-orb-three: rgb(100, 130, 170, 0.1);
 
     --canvas-chart-line: #9aabf0;
-    --canvas-chart-from: rgba(154, 171, 240, 0.24);
-    --canvas-chart-to: rgba(154, 171, 240, 0);
-    --canvas-chart-grid: rgba(255, 255, 255, 0.07);
+    --canvas-chart-from: rgb(154, 171, 240, 0.24);
+    --canvas-chart-to: rgb(154, 171, 240, 0);
+    --canvas-chart-grid: rgb(255, 255, 255, 0.07);
 }
 
 /*
@@ -162,46 +150,44 @@
 
         --canvas-accent: #8ea0f0;
         --canvas-accent-strong: #a7b5f6;
-        --canvas-accent-soft: rgba(142, 160, 240, 0.14);
+        --canvas-accent-soft: rgb(142, 160, 240, 0.14);
         --canvas-accent-contrast: #0f141c;
-        --canvas-ring: rgba(142, 160, 240, 0.5);
+        --canvas-ring: rgb(142, 160, 240, 0.5);
 
-        --canvas-border: rgba(255, 255, 255, 0.1);
-        --canvas-border-strong: rgba(255, 255, 255, 0.18);
+        --canvas-border: rgb(255, 255, 255, 0.1);
+        --canvas-border-strong: rgb(255, 255, 255, 0.18);
 
-        --canvas-glass-bg: rgba(24, 31, 42, 0.72);
-        --canvas-glass-bg-strong: rgba(28, 36, 49, 0.88);
-        --canvas-glass-bg-soft: rgba(24, 31, 42, 0.52);
-        --canvas-popover-bg: rgba(24, 32, 45, 0.97);
-        --canvas-glass-border: rgba(255, 255, 255, 0.1);
-        --canvas-glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        --canvas-glass-sheen: rgba(255, 255, 255, 0.05);
+        --canvas-glass-bg: rgb(24, 31, 42, 0.72);
+        --canvas-glass-bg-strong: rgb(28, 36, 49, 0.88);
+        --canvas-glass-bg-soft: rgb(24, 31, 42, 0.52);
+        --canvas-popover-bg: rgb(24, 32, 45, 0.97);
+        --canvas-glass-border: rgb(255, 255, 255, 0.1);
+        --canvas-glass-inner: inset 0 1px 0 rgb(255, 255, 255, 0.08);
+        --canvas-glass-sheen: rgb(255, 255, 255, 0.05);
 
         --canvas-surface-solid: #151c27;
-        --canvas-input-bg: rgba(255, 255, 255, 0.05);
-        --canvas-hover: rgba(255, 255, 255, 0.06);
-        --canvas-press: rgba(255, 255, 255, 0.1);
-        --canvas-scrim: rgba(5, 8, 14, 0.62);
+        --canvas-input-bg: rgb(255, 255, 255, 0.05);
+        --canvas-hover: rgb(255, 255, 255, 0.06);
+        --canvas-press: rgb(255, 255, 255, 0.1);
+        --canvas-scrim: rgb(5, 8, 14, 0.62);
 
-        --canvas-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
-            0 16px 36px -24px rgba(0, 0, 0, 0.65);
-        --canvas-shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.35),
-            0 28px 64px -28px rgba(0, 0, 0, 0.75);
+        --canvas-shadow-card: 0 1px 2px rgb(0, 0, 0, 0.3), 0 16px 36px -24px rgb(0, 0, 0, 0.65);
+        --canvas-shadow-pop: 0 4px 12px rgb(0, 0, 0, 0.35), 0 28px 64px -28px rgb(0, 0, 0, 0.75);
 
         --canvas-success: #34d399;
-        --canvas-success-soft: rgba(52, 211, 153, 0.12);
+        --canvas-success-soft: rgb(52, 211, 153, 0.12);
         --canvas-warning: #fbbf24;
-        --canvas-warning-soft: rgba(251, 191, 36, 0.12);
+        --canvas-warning-soft: rgb(251, 191, 36, 0.12);
         --canvas-danger: #fb7185;
-        --canvas-danger-soft: rgba(251, 113, 133, 0.12);
+        --canvas-danger-soft: rgb(251, 113, 133, 0.12);
 
-        --canvas-orb-one: rgba(110, 130, 190, 0.16);
-        --canvas-orb-two: rgba(120, 130, 175, 0.12);
-        --canvas-orb-three: rgba(100, 130, 170, 0.1);
+        --canvas-orb-one: rgb(110, 130, 190, 0.16);
+        --canvas-orb-two: rgb(120, 130, 175, 0.12);
+        --canvas-orb-three: rgb(100, 130, 170, 0.1);
 
         --canvas-chart-line: #9aabf0;
-        --canvas-chart-from: rgba(154, 171, 240, 0.24);
-        --canvas-chart-to: rgba(154, 171, 240, 0);
-        --canvas-chart-grid: rgba(255, 255, 255, 0.07);
+        --canvas-chart-from: rgb(154, 171, 240, 0.24);
+        --canvas-chart-to: rgb(154, 171, 240, 0);
+        --canvas-chart-grid: rgb(255, 255, 255, 0.07);
     }
 }

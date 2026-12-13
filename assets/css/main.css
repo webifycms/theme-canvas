@@ -1,0 +1,42 @@
+/*
+ * The stylesheet entry point. The HTML links only this file.
+ *
+ * Each partial is imported into a named layer. Layer order is fixed here,
+ * once, so a rule in `utilities` always beats a rule in `components` no
+ * matter which file it was written in. To restyle the template, override the
+ * tokens in `base/themes.css`; to add a piece, give it a file and add one
+ * line below.
+ */
+
+@layer tokens, base, layout, components, utilities;
+
+@import url('base/tokens.css') layer(tokens);
+@import url('base/themes.css') layer(base);
+@import url('base/reset.css') layer(base);
+@import url('base/typography.css') layer(base);
+@import url('base/accents.css') layer(base);
+
+@import url('layout/shell.css') layer(layout);
+@import url('layout/topbar.css') layer(layout);
+@import url('layout/dashboard.css') layer(layout);
+@import url('layout/public.css') layer(layout);
+
+@import url('components/glass.css') layer(components);
+@import url('components/icon.css') layer(components);
+@import url('components/buttons.css') layer(components);
+@import url('components/badge.css') layer(components);
+@import url('components/avatar.css') layer(components);
+@import url('components/search.css') layer(components);
+@import url('components/switch.css') layer(components);
+@import url('components/dropdown.css') layer(components);
+@import url('components/drawer.css') layer(components);
+@import url('components/app-tile.css') layer(components);
+@import url('components/cards.css') layer(components);
+@import url('components/stats.css') layer(components);
+@import url('components/chart.css') layer(components);
+@import url('components/table.css') layer(components);
+@import url('components/actions.css') layer(components);
+@import url('components/timeline.css') layer(components);
+@import url('components/error.css') layer(components);
+
+@import url('utilities.css') layer(utilities);

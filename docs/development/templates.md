@@ -1,133 +1,80 @@
 # Templates
 
-Canvas uses **plain PHP templates** — no Twig, Blade or other engines. They are
-rendered with `PhpTemplateRenderer` and receive a `$view` variable. How a template is
-found is covered in [overriding](../usage/overriding.md).
+Canvas templates are **plain HTML**. They contain no PHP and no code that runs
+on the server. The kernel reads them, fills in values from the controller, and
+writes the finished page.
 
-## Template kinds
+The full attribute and layout rules live in the application docs:
+`app/docs/theme-authoring.md` and `app/docs/theme-attributes.md`. This page is
+the Canvas-specific view.
 
-There are three kinds of template, and they are resolved differently:
-
-- A **layout** wraps one document. The active theme supplies one by default (its
-  declared `layout`), or a controller names one when it calls `render()`.
-- A **view** is a whole page. Controllers render views with `render()`.
-- A **fragment** is a piece of markup composed into a view or layout with
-  `$view->partial()`. Fragments are always relative and never overridden.
-
-## Directory layout
+## Layouts and pages
 
 ```
 templates/
-├── home.php                 # The public landing page (a content view)
+├── home.html                  # a page fragment for the home page
+├── error.html                 # a complete document, rendered without a layout
 ├── layouts/
-│   └── main.php             # The public document shell
-└── admin/
-    └── layouts/
-        ├── main.php         # The admin shell
-        └── _sidebar.php     # The admin shell's sidebar fragment
+│   ├── default.html           # the public page frame
+│   └── admin.html             # the administration page frame
+└── partials/
+    ├── icons.html             # the inline SVG sprite
+    └── admin/
+        ├── topbar.html
+        ├── drawer.html
+        └── footer.html
 ```
 
-The theme owns the public page and all chrome: public chrome lives in
-`layouts/`, the admin shell in `admin/layouts/`. A view supplied by another
-source (for example the admin extension's `dashboard/index`) names the admin
-shell explicitly as `'admin/layouts/main'`, and it resolves here.
+- A **layout** is a complete document with holes marked by
+  `data-webify-region`. Layouts are owned by the theme and listed in
+  `theme.json`.
+- A **page** is usually a fragment. It fills a layout hole with
+  `data-webify-fill="..."`. A page rendered on its own (for example
+  `error.html`) is a complete document.
+- A **partial** is included with `<template data-webify-include="name">` and
+  lives at `partials/name.html`.
 
-## Resolution
+## Layouts as declared
 
-A view path is resolved through a **single ordered set of sources** — the
-kernel's standard (`Contract\Template\ResolverInterface`, which this theme's `PhpTemplateRenderer`
-consumes, passing its own `.php` suffix). From lowest to highest priority the
-sources are:
+`theme.json` offers two layouts:
 
-1. the configured extensions, in configuration order,
-2. the effective themes — the active theme first, then the default theme as its
-   fallback,
-3. the application.
+| Identifier | File                   | Template types                | Notes                        |
+| ---------- | ---------------------- | ----------------------------- | ---------------------------- |
+| `default`  | `layouts/default.html` | `page`, `home`                | The default layout.          |
+| `admin`    | `layouts/admin.html`   | `dashboard`, `administration` | Requires `year` in the data. |
 
-Resolution takes the first source that has the file, so the application overrides
-every theme and every theme overrides the extensions. A leading `/` is noise and
-is stripped: `'/home'` and `'home'` resolve identically. Assets do **not**
-follow the template — `asset()` / `assetEntrypoint()` resolve against the
-**asset ladder** (application → active theme → default theme → extensions),
-first owner publishing the file wins, and `owner:path` pins one owner (see
-[assets](assets.md)).
+Both expose one region, `content`. `admin.html` also exposes a `document-head`
+region for the page title and meta.
 
-## Layouts
+The admin layout owns the shell: it includes the `icons`, `admin/topbar`,
+`admin/footer` and `admin/drawer` partials, links `assets/css/main.css`, and
+loads `assets/js/main.js` as a module. It also writes `data-theme` on `<html>`
+from `localStorage` before the stylesheet is read, which prevents a light/dark
+flash. The public layout includes `icons` as well but loads no JavaScript.
 
-The layout is a render argument (the third argument to `render()`), not a
-property of the view:
+## How values are written
 
-- **`Contract\Template\Layout::Theme`** (the default) wraps the view in the active theme's declared
-  layout — the `layout` key from `theme.json` (Canvas uses `main` →
-  `templates/layouts/main.php`). It resolves **inside the active theme only**, so
-  no same-path file can shadow the theme's own chrome; a theme that declares no
-  layout renders the view bare.
-- **`Contract\Template\Layout::None`** renders the view bare; the caller owns the whole document.
-- **A `string`** names a layout in the fixed `layouts/` folder, in mixed form: a
-  top-level name is bare (`'error'` → `layouts/error.php`), while namespaced
-  chrome is explicit (`'admin/layouts/main'` → `admin/layouts/main.php`). A named
-  layout resolves against the view's **owner first**, then the active theme, then
-  the default theme — and throws `TemplateNotFoundException` when none ship it.
+Controllers pass plain data. Templates read it with `data-webify-*` attributes:
 
-## Convention
+```html
+<title data-webify-fill="document-head" data-webify-text="page.title">WebifyCMS</title>
 
-Every template is a PHP file that begins with:
-
-- a PHPDoc header (`@see`, `@copyright`, `@license`, `@author`)
-- `declare(strict_types=1);`
-
-and uses short echo tags (`<?=`) instead of `<?php echo`.
-
-## The `$view` object
-
-Each rendered view receives `$view` — a
-`Webify\Base\Infrastructure\Service\View\View` instance. It exposes helpers such as:
-
-```php
-<?= $view->url('admin.articles'); ?>  // generate a route URL
-<?= $view->asset('css/style.css'); ?> // resolve a built asset
-<?= $view->partial('_sidebar'); ?>    // compose a fragment from beside this file
+<article class="canvas-card" data-webify-each="feature in features">
+    <h2 data-webify-text="feature.title">Title</h2>
+    <p data-webify-text="feature.body">Body</p>
+</article>
 ```
 
-## Composing markup
+Values are escaped by default. A page never runs PHP and never calls a helper.
 
-A layout is built from fragments rather than one enormous file. `partial()`
-resolves a fragment relative to the directory of the file that asks for it:
+## Assets
 
-```php
-<?= $view->partial('_sidebar', ['currentPage' => $currentPage ?? 'dashboard']); ?>
-```
+Static `assets/...` references in templates are rewritten to the published URL
+for the package that owns the file. The import map is injected by the kernel;
+templates do not print it themselves. See [assets](assets.md).
 
-`admin/layouts/main.php` asking for `_sidebar` gets `admin/layouts/_sidebar.php`.
-There is no ladder and no root to fall back to, and a leading `/` or a `..`
-segment is refused. A fragment sees only `$view` and the data handed to it, and
-its asset calls resolve against the asset ladder like every other one.
+## Icons
 
-## Rendering a view
-
-```php
-// Wrap in the active theme's declared layout (Canvas' public shell):
-$html = $renderer->render('home', ['title' => 'Home']);
-
-// Name a layout explicitly — here the application's own error shell:
-$html = $renderer->render('error', ['message' => $message], 'error');
-```
-
-Data passed to `render()` is `extract()`-ed into scope, so templates access
-variables directly (in addition to `$view`). The rendered view is available to
-the layout as `$content`.
-
-Calling `render()` from inside a template is a programming error and raises
-`NestedRenderException`. `PhpTemplateRenderer::render()` throws
-`Webify\Base\Infrastructure\Exception\TemplateNotFoundException` when no source
-supplies the view or layout.
-
-## Styling
-
-- Public styles and runtime: `css/style.css` and `js/app.js`, emitted by
-  `layouts/main.php` through `assetEntrypoint()`.
-- Admin-specific styles: `css/admin.css` — the admin entry, importing the global
-  styles and scanning the admin extension's markup. `admin/layouts/main.php`
-  emits it.
-- Icons use the SVG sprite, inlined by the admin shell and referenced by fragment
-  (`<use href="#id"/>`) — see [icons](icons.md).
+The sprite is a partial, not a file: `<template data-webify-include="icons">`
+inlines its `<symbol>` definitions into the document. Reference one with
+`<use href="#icon-name">`. See [icons](icons.md).

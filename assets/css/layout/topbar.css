@@ -1,0 +1,88 @@
+/*
+ * The top bar: brand, search, and the three controls on the right. It floats
+ * over the colour wash on a glass surface, and on a narrow screen the search
+ * moves to its own row instead of squeezing the controls.
+ */
+
+.canvas-topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--canvas-z-topbar);
+    padding: var(--canvas-space-3) var(--canvas-gutter) var(--canvas-space-2);
+}
+
+.canvas-topbar__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'brand search actions';
+    align-items: center;
+    gap: var(--canvas-space-4);
+    width: 100%;
+    max-width: var(--canvas-content-max);
+    margin-inline: auto;
+    padding: var(--canvas-space-2) var(--canvas-space-3);
+    border-radius: var(--canvas-radius-xl);
+}
+
+.canvas-brand {
+    grid-area: brand;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--canvas-space-3);
+    border-radius: var(--canvas-radius-md);
+}
+
+.canvas-brand:focus-visible {
+    outline: 2px solid var(--canvas-accent);
+    outline-offset: 3px;
+}
+
+.canvas-brand__logo {
+    inline-size: auto;
+    block-size: 3rem;
+}
+
+.canvas-topbar__search {
+    position: relative;
+    grid-area: search;
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+}
+
+.canvas-topbar__actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-1);
+}
+
+@media (max-width: 62rem) {
+    .canvas-topbar__inner {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+}
+
+@media (max-width: 48rem) {
+    .canvas-brand__logo {
+        block-size: 2.5rem;
+    }
+
+    .canvas-topbar {
+        padding-inline: var(--canvas-space-3);
+    }
+
+    .canvas-topbar__inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'brand actions'
+            'search search';
+        gap: var(--canvas-space-2) var(--canvas-space-3);
+        padding: var(--canvas-space-2);
+        border-radius: var(--canvas-radius-lg);
+    }
+
+    .canvas-topbar__search {
+        max-width: none;
+    }
+}

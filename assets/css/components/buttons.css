@@ -1,7 +1,7 @@
 /*
- * Buttons and the square icon button used in the top bar and table rows.
- * The primary button is the only place the full gradient is used as a fill,
- * which keeps it clearly the main action on the page.
+ * Buttons and the small square icon button. The primary button is the main
+ * action, so it is the only one filled with the accent colour. The others sit
+ * on a glass surface so they feel light but still readable.
  */
 
 .canvas-btn {
@@ -10,21 +10,41 @@
     justify-content: center;
     gap: var(--canvas-space-2);
     padding: var(--canvas-space-2) var(--canvas-space-4);
-    border: 1px solid transparent;
-    border-radius: var(--canvas-radius-md);
+    border: 1px solid var(--canvas-glass-border);
+    border-radius: var(--canvas-radius-sm);
     font-size: var(--canvas-text-base);
     font-weight: var(--canvas-weight-semibold);
     line-height: var(--canvas-leading-snug);
     white-space: nowrap;
-    transition: transform var(--canvas-duration-fast) var(--canvas-ease),
+    text-decoration: none;
+    color: var(--canvas-text);
+    background-color: var(--canvas-glass-bg-soft);
+    box-shadow:
+        var(--canvas-glass-inner),
+        0 1px 2px rgb(15, 23, 42, 0.04),
+        0 10px 24px -18px rgb(79, 95, 217, 0.35);
+    backdrop-filter: saturate(var(--canvas-saturate)) blur(10px);
+    -webkit-backdrop-filter: saturate(var(--canvas-saturate)) blur(10px);
+    cursor: pointer;
+    transition:
+        transform var(--canvas-duration-fast) var(--canvas-ease),
         background-color var(--canvas-duration-fast) var(--canvas-ease),
         border-color var(--canvas-duration-fast) var(--canvas-ease),
         box-shadow var(--canvas-duration-fast) var(--canvas-ease),
         color var(--canvas-duration-fast) var(--canvas-ease);
 }
 
+.canvas-btn:hover {
+    background-color: var(--canvas-glass-bg-strong);
+    box-shadow:
+        var(--canvas-glass-inner),
+        0 1px 2px rgb(15, 23, 42, 0.05),
+        0 14px 28px -16px rgb(79, 95, 217, 0.45);
+    transform: translateY(-1px);
+}
+
 .canvas-btn:active {
-    transform: translateY(1px);
+    transform: translateY(0);
 }
 
 .canvas-btn:focus-visible {
@@ -35,35 +55,48 @@
 .canvas-btn--primary {
     color: var(--canvas-accent-contrast);
     background-color: var(--canvas-accent);
-    box-shadow: 0 8px 18px -14px rgba(17, 24, 39, 0.45);
+    border-color: rgb(255, 255, 255, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgb(255, 255, 255, 0.28),
+        0 10px 24px -12px rgb(79, 95, 217, 0.72),
+        0 2px 6px rgb(17, 24, 39, 0.08);
 }
 
 .canvas-btn--primary:hover {
+    color: var(--canvas-accent-contrast);
     background-color: var(--canvas-accent-strong);
-    box-shadow: 0 10px 22px -16px rgba(17, 24, 39, 0.5);
+    box-shadow:
+        inset 0 1px 0 rgb(255, 255, 255, 0.32),
+        0 14px 30px -10px rgb(79, 95, 217, 0.82),
+        0 4px 10px rgb(17, 24, 39, 0.1);
     transform: translateY(-1px);
 }
 
 .canvas-btn--ghost {
     color: var(--canvas-text-muted);
     background-color: var(--canvas-glass-bg-soft);
-    border-color: var(--canvas-border);
-    box-shadow: var(--canvas-glass-inner);
+    border-color: var(--canvas-glass-border);
 }
 
 .canvas-btn--ghost:hover {
     color: var(--canvas-text);
-    background-color: var(--canvas-hover);
+    background-color: var(--canvas-glass-bg-strong);
 }
 
 .canvas-btn--soft {
-    color: var(--canvas-accent);
+    color: var(--canvas-accent-strong);
     background-color: var(--canvas-accent-soft);
+    border-color: rgb(79, 95, 217, 0.16);
+    box-shadow:
+        var(--canvas-glass-inner),
+        0 10px 22px -16px rgb(79, 95, 217, 0.4);
 }
 
 .canvas-btn--soft:hover {
-    background-color: var(--canvas-accent-soft);
-    filter: brightness(1.08);
+    background-color: rgb(79, 95, 217, 0.14);
+    box-shadow:
+        var(--canvas-glass-inner),
+        0 14px 26px -14px rgb(79, 95, 217, 0.5);
 }
 
 .canvas-icon-btn {
@@ -73,19 +106,36 @@
     inline-size: 2.75rem;
     block-size: 2.75rem;
     flex-shrink: 0;
-    border: 1px solid transparent;
-    border-radius: var(--canvas-radius-md);
+    border: 1px solid var(--canvas-glass-border);
+    border-radius: var(--canvas-radius-sm);
     color: var(--canvas-text-muted);
-    background-color: transparent;
-    transition: color var(--canvas-duration-fast) var(--canvas-ease),
+    background-color: var(--canvas-glass-bg-soft);
+    box-shadow:
+        var(--canvas-glass-inner),
+        0 8px 20px -16px rgb(79, 95, 217, 0.28);
+    backdrop-filter: saturate(var(--canvas-saturate)) blur(10px);
+    -webkit-backdrop-filter: saturate(var(--canvas-saturate)) blur(10px);
+    cursor: pointer;
+    transition:
+        color var(--canvas-duration-fast) var(--canvas-ease),
         background-color var(--canvas-duration-fast) var(--canvas-ease),
-        border-color var(--canvas-duration-fast) var(--canvas-ease);
+        border-color var(--canvas-duration-fast) var(--canvas-ease),
+        box-shadow var(--canvas-duration-fast) var(--canvas-ease),
+        transform var(--canvas-duration-fast) var(--canvas-ease);
 }
 
 .canvas-icon-btn:hover {
     color: var(--canvas-text);
-    background-color: var(--canvas-hover);
-    border-color: var(--canvas-border);
+    background-color: var(--canvas-glass-bg-strong);
+    border-color: var(--canvas-border-strong);
+    box-shadow:
+        var(--canvas-glass-inner),
+        0 12px 24px -14px rgb(79, 95, 217, 0.42);
+    transform: translateY(-1px);
+}
+
+.canvas-icon-btn:active {
+    transform: translateY(0);
 }
 
 .canvas-icon-btn:focus-visible {
@@ -96,13 +146,10 @@
 .canvas-icon-btn--sm {
     inline-size: 2rem;
     block-size: 2rem;
-    border-radius: var(--canvas-radius-sm);
+    border-radius: 0.4rem;
 }
 
 .canvas-icon-btn--lg {
     inline-size: 3rem;
     block-size: 3rem;
-    background-color: var(--canvas-glass-bg-soft);
-    border-color: var(--canvas-border);
-    box-shadow: var(--canvas-glass-inner);
 }

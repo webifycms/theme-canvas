@@ -1,0 +1,19 @@
+/*
+ * The error page's own arrangement: a large status figure above the message.
+ * The page reuses the public frame, so a mistake in the address still looks
+ * like the site rather than like a browser's default page.
+ */
+
+.canvas-error {
+    display: flex;
+    flex-direction: column;
+    gap: var(--canvas-space-3);
+}
+
+.canvas-error__code {
+    font-size: clamp(4.5rem, 3rem + 9vw, 8.5rem);
+    font-weight: var(--canvas-weight-bold);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--canvas-text-soft);
+}

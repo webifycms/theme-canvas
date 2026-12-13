@@ -1,0 +1,78 @@
+/*
+ * The four figures at the top of the dashboard. Each card keeps the number
+ * largest, with the icon and the change small enough to scan past.
+ */
+
+.canvas-stat__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--canvas-space-3);
+    margin-block-end: var(--canvas-space-4);
+}
+
+.canvas-stat__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-md);
+    color: var(--canvas-text-muted);
+    background-color: var(--canvas-glass-bg-soft);
+}
+
+.canvas-stat__trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--canvas-radius-full);
+    font-size: var(--canvas-text-xs);
+    font-weight: var(--canvas-weight-semibold);
+}
+
+.canvas-stat__trend.is-up {
+    color: var(--canvas-success);
+    background-color: var(--canvas-success-soft);
+}
+
+.canvas-stat__trend.is-down {
+    color: var(--canvas-danger);
+    background-color: var(--canvas-danger-soft);
+}
+
+.canvas-stat__value {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.2rem);
+    font-weight: var(--canvas-weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.canvas-stat__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--canvas-space-3);
+    margin-block-start: var(--canvas-space-1);
+}
+
+.canvas-stat__label {
+    font-size: var(--canvas-text-sm);
+    color: var(--canvas-text-muted);
+}
+
+.canvas-stat__spark {
+    inline-size: 5.5rem;
+    block-size: 2rem;
+    overflow: visible;
+}
+
+.canvas-stat__spark path {
+    fill: none;
+    stroke: var(--canvas-tint, var(--canvas-accent));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

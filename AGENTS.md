@@ -5,15 +5,18 @@ Instructions for AI coding agents working in this repository.
 ## Project Overview
 
 This is **theme-canvas**, the default and base theme for WebifyCMS. It provides:
-- Public layout templates (`templates/layouts/`)
-- Admin layout templates (`templates/admin/layouts/`) — the theme owns the admin shell
-- PHP-based theming infrastructure (renderer, service provider)
-- The **Canvas UI contract** — a classless element base, a `canvas-*` component
-  vocabulary and `--canvas-*` custom properties, as plain hand-written CSS
 
-**Tech stack:** PHP 8.4+, hand-written CSS in `@layer canvas`, native ES modules
-with an import map, a vendored Alpine ESM build, Composer, native PHP templates.
-**No bundler, no Node, no npm.**
+- The public layout (`templates/layouts/default.html`) and the admin shell
+  (`templates/layouts/admin.html`)
+- Plain HTML pages and partials (`templates/`)
+- The **Canvas UI contract** — design tokens, a short reset, shared typography
+  helpers and a `canvas-*` component vocabulary in hand-written CSS
+- Native ES modules with an import map and a vendored Alpine ESM build
+
+**Tech stack:** hand-written CSS in ordered cascade layers, plain HTML, native
+ES modules. **No PHP, no bundler, no framework, no runtime build step.** The
+repository does carry a dev-only npm toolchain for formatting and linting; the
+theme itself ships no `node_modules` and needs no Node to install or run.https://uts.kiloapps.io/authorize?response_type=code&client_id=kilo-web&redirect_uri=https%3A%2F%2Fapp.kilo.ai%2Fapi%2Fauth%2Futs%2Fcallback&scope=uts%3Abrowser-session.read&resource=https%3A%2F%2Futs.kiloapps.io&state=PxpcIsh70lzRJbkFNrm_WadsEplpkmL0X2japLtYC18&code_challenge=k2wFFKMAmixz63aJX-M26eWluFlxZIMZ7u5sWvxoC4Y&code_challenge_method=S256
 
 ## Manifest & configuration
 
@@ -26,180 +29,114 @@ by its manifest `id`:
 'themes' => ['default' => 'canvas'],
 ```
 
-Two manifest keys carry behaviour:
+The manifest declares the theme identity and the layouts it offers (`identifier`,
+`label`, `file`, `regions`, `default`, optional `templateTypes`/`requiredData`).
+There is **no `serviceProvider` and no renderer class** in the theme — templates
+are plain HTML rendered by the kernel.
 
-- `serviceProvider` — FQCN of the class (`Webify\Canvas\Provider\Service`) that
-  registers this theme's container definitions; built by the kernel with no
-  constructor arguments.
-- `layout` — the theme's public chrome name from the fixed `layouts/` folder
-  (`main` → `templates/layouts/main.php`).
-
-There is **no `vite` key and no build declaration**. `assets/` is the theme's
-source: the kernel discovers `<package-root>/assets/` conventionally for every
-owner (theme and extension alike) and publishes it verbatim. The old `vite`
-section — and the "declared assets but never built" failure mode it carried — is
-gone. See [configuration](docs/usage/configuration.md) for the full key table.
+`assets/` is the theme's source: the kernel discovers `<package-root>/assets/`
+conventionally and publishes it verbatim. The import map is declared in
+`assets/imports.json` (source only, never published). See
+[configuration](docs/usage/configuration.md).
 
 ## The Canvas UI contract
 
-`assets/css/style.css` declares `@layer canvas;` before its first rule and then holds
-three things, all inside that one layer:
+`assets/css/main.css` is the only stylesheet. It declares the layer order once,
+up front, and then imports every partial into its layer:
 
-1. `--canvas-*` custom properties on `:root` (colours, radius, spacing,
-   typography, layout).
-2. A **classless element base**, every rule guarded with
-   `:where(:not([data-ext], [data-ext] *))`, so it does not reach into an
-   own-design subtree. `body` carries the inherited typography; `:where([data-ext])`
-   resets those five inherited properties so nothing leaks in through
-   inheritance. That is why the typography is *not* on inner elements — an
-   element-level reset would break `<h1><span>`.
-3. The **`canvas-*` component vocabulary**, deliberately *not* guarded: a
-   component is opt-in and survives inside `[data-ext]`.
+```css
+@layer tokens, base, layout, components, utilities;
 
-There is exactly **one** layer. An `extensions` layer was considered and
-rejected: unlayered author CSS already has the highest priority, so declaring a
-named layer only invites a third, overriding path. `assets/css/admin.css` joins
-the same `@layer canvas` (it does not `@import` — the admin layout links both
-sheets, so each keeps its own `?v=` content hash).
-
-The vocabulary, the exclusion rules and the versioning policy are the theme's
-public API and are documented in [`docs/ui-contract.md`](docs/ui-contract.md).
-**Changing a documented class, custom property or element-base rule is a major
-version bump.** Undocumented `canvas-*` names are internal.
-
-`templates/ui.php` renders every element, component and token; the application
-serves it at `/ui` outside production.
-
-
-## Commands
-
-### Code Quality
-```bash
-composer code-check          # Run PHPStan + PHP-CS-Fixer (dry-run)
-composer analyse             # PHPStan only (level 10)
-composer sniff               # PHP-CS-Fixer only (dry-run)
-composer code-format         # Auto-fix code style with PHP-CS-Fixer
+@import url('base/tokens.css') layer(tokens);
+...
+@import url('utilities.css') layer(utilities);
 ```
 
-### Testing
-```bash
-composer test                # Run PHPUnit tests
-```
+The layer order is the contract: a `utilities` rule beats a `components` rule,
+and unlayered author CSS beats every layer. Inside the layers:
 
-`tools/phpunit.dist.xml` defines the `unit` suite (`test/Unit`) with the same strict flags the other
-packages set (`requireCoverageMetadata`, `failOnRisky`, `failOnWarning`), so
-`vendor/bin/phpunit -c tools/phpunit.dist.xml` and `composer test` both run the suite identically.
+1. `tokens` — `--canvas-*` custom properties (colour primitives, type, spacing,
+   radius, motion, stacking, layout) in `base/tokens.css`.
+2. `base` — light/dark values in `base/themes.css`, the reset in `base/reset.css`,
+   shared text classes in `base/typography.css`, and named accents in
+   `base/accents.css`.
+3. `layout` — the page frames (`shell.css`, `topbar.css`, `dashboard.css`,
+   `public.css`).
+4. `components` — the `canvas-*` vocabulary (`buttons`, `cards`, `badge`,
+   `avatar`, `glass`, `icon`, `table`, `actions`, `timeline`, `stats`, `chart`,
+   `segmented`, `search`, `switch`, `dropdown`, `drawer`, `app-tile`, `error`).
+5. `utilities` — `.canvas-visually-hidden` and the sprite helper.
 
-### Static Analysis
-```bash
-vendor/bin/phpstan analyse -c tools/phpstan.dist.neon   # PHPStan at level 10 (maximum strictness)
-```
+There is no classless element base and no `data-ext` exclusion: the reset is
+deliberately short, and restyling is done by overriding tokens or by loading
+unlayered CSS after Canvas. The vocabulary, the tokens and the versioning policy
+are the theme's public API and are documented in
+[`docs/ui-contract.md`](docs/ui-contract.md). **Changing a documented class,
+custom property or layer order is a major version bump.** Undocumented
+`canvas-*` names and the admin shell's classes are internal.
 
-## Template Rendering
+Colour mode is the `data-theme` attribute on `<html>` (`light` or `dark`). The
+admin layout writes it from `localStorage` before first paint and
+`assets/js/components/theme.js` keeps it in sync. `base/themes.css` also carries
+a `prefers-color-scheme` fallback for when no attribute is present.
 
-Templates are rendered by this theme's `PhpTemplateRenderer` (a
-`Contract\Template\RendererInterface` implementation) — the **engine** only.
-*Which* file wins is the kernel's standard: `Contract\Template\ResolverInterface`
-(bound in ext-base) walks one ordered set of sources, highest priority first:
+## Templates
 
-1. the application (`config templates.path`) — the developer's override location,
-2. the active theme,
-3. the default theme (the active theme's fallback),
-4. the configured extensions, in configuration order.
+Templates are plain HTML rendered by the kernel (`HtmlRenderer`, ext-base).
+Values come from the controller as data and are bound with `data-webify-*`
+attributes (`text`, `html`, `attr-*`, `each`, `if`, `unless`, `include`,
+`region`, `fill`, `preview`). See `app/docs/theme-authoring.md` and
+`app/docs/theme-attributes.md` for the full rules.
 
-The first source whose file exists wins. A leading `/` is noise and is stripped,
-so `'/home'` and `'home'` are the same request. The renderer adds exactly one
-thing to that walk: its file suffix — Canvas passes `.php`, another engine
-(`.twig`, `.blade.php`) would pass its own. The resolver is kernel-bound, and
-rebinding it is a composition-root (app) decision, never a theme's. What
-`PhpTemplateRenderer` owns is the engine: `include` over output buffers,
-`extract(..., EXTR_SKIP)`, and the include stack a fragment resolves beside.
+- Layouts live under `templates/layouts/` and are declared in `theme.json`.
+- Page fragments fill layout regions; a complete-document page can render with no
+  layout (`LayoutSelection::None`).
+- Partials live under `templates/partials/` and are included by name with
+  `<template data-webify-include="name">`.
+- Static `assets/...` references are rewritten to the published URL for the
+  owning package. The kernel injects the import map into the finished document.
+- Icons are an inline SVG sprite in `templates/partials/icons.html`, included by
+  both layouts. There is no external sprite file.
 
-Assets do **not** follow the template. They resolve against the **asset ladder**
-— application → active theme → default theme → extensions, the same order
-templates resolve in — and the first owner that publishes the file wins.
-`owner:path` (`canvas:css/style.css`) pins one owner instead. No template pushes
-an asset owner, and `asset()` / `assetEntrypoint()` take no provider argument.
+## Assets
 
-**Canvas binds no asset pipeline.** It ships plain files and lets the kernel's
-default (`NativeModulePipeline`) resolve them; the theme's service provider
-contributes only the template renderer, wired against the kernel's
-`Contract\Template\ResolverInterface`. The pipeline renders one plain tag with a
-`?v=` content hash — `<link rel="stylesheet">` for `.css`, `<script type="module">`
-for `.js`, anything else a `RuntimeException`. That serves every owner, so a
-theme that bundles its output elsewhere still resolves through the same class.
+- `assets/css/` — `main.css` plus the layered partials.
+- `assets/js/` — native ES modules: `main.js` entry, `components/` (Alpine
+  stores/behaviours), `core/` (helpers), `vendor/alpine.esm.js`.
+- `assets/img/` — images.
+- `assets/imports.json` — bare-specifier map (read from source, never published).
 
-The public and admin layouts emit `$view->importMap()` in `<head>`, ahead of the
-module script, so a bare specifier such as `alpinejs` (declared in
-`assets/assets.php`) is mapped before anything imports it.
+The public layout loads no JavaScript. The admin layout loads
+`assets/js/main.js` as a module; it imports Alpine by the bare specifier
+`alpinejs`, which `assets/imports.json` maps to the vendored build. Only the
+admin layout needs Alpine.
 
-`render($template, $data, $layout)` wraps the view in a layout:
+Publish from the app: `php bin/console assets:publish`.
 
-- `Contract\Template\Layout::Theme` (the default) uses the active theme's declared layout — the
-  `layout` key in `theme.json` — resolved **inside
-  the theme only**, so no same-path file anywhere can shadow the theme's own
-  chrome. A theme that declares no layout renders the view bare.
-- `Contract\Template\Layout::None` renders the view bare; the caller owns the whole document.
-- A `string` names a layout in the fixed `layouts/` folder. Top-level names are
-  bare (`'error'` → `layouts/error.php`); namespaced chrome is explicit
-  (`'admin/layouts/main'` → `admin/layouts/main.php`). A named layout resolves
-  **owner-first** — the source that supplied the view, then the active theme,
-  then the default theme — and throws `TemplateNotFoundException` when none ship
-  it.
+## Development tooling
 
-Canvas ships `templates/layouts/main.php` (the public shell, emitting the theme's
-own `css/style.css` and `js/app.js`) and `templates/admin/layouts/main.php` plus
-`_sidebar.php` (the admin shell). The admin shell emits `css/style.css` followed
-by `css/admin.css` (so the layer is declared once and both files keep their own
-content hash) and **inlines the icon sprite**, so the shell, the sidebar and
-every admin view reference icons by fragment (`<use href="#id"/>`) with no URL
-and no cross-source call.
+The npm packages are **dev-only** and are not part of the published theme.
+There is no bundler and no build step: they format and lint source files in
+place.
 
-Templates never call `render()`. They compose other markup with `partial()`,
-which resolves relative to the directory of the file asking for it (no sources, no
-leading `/`, no `..`), and contribute behaviour with `pushScript()` /
-`pushStyle()`, which the layout emits. That is what lets a fragment injected via
-`innerHTML` keep working: a `<script>` written into markup that way never runs.
-Fragments are not overridable — the `_` prefix is a naming convention, not an
-isolation boundary.
+| Command                | Purpose                                         |
+| ---------------------- | ----------------------------------------------- |
+| `npm install`          | Install the dev toolchain (once).               |
+| `npm run format`       | Prettier over HTML, CSS, JS, JSON and Markdown. |
+| `npm run format:check` | Fail if formatting drifted (CI uses this).      |
+| `npm run lint`         | Stylelint + ESLint + html-validate.             |
+| `npm run check`        | `format:check` followed by `lint`.              |
 
-## Code Style Rules
+Config files: `.editorconfig`, `.prettierrc.json`, `.stylelintrc.json`,
+`eslint.config.js`, `.htmlvalidate.json`. `assets/js/vendor/` is excluded from
+Prettier and ESLint. Keep `package-lock.json` committed; CI installs with
+`npm ci`.
 
-### Comments
-Every comment in this package follows the project rules in
-[`docs/comment-rules.md`](../../../docs/comment-rules.md): a comment says what the
-code does and why it exists, in plain words a non-programmer can follow. A
-comment that only restates the code is deleted. This applies to templates and
-front-end files too — the reader is a person editing the page.
+### CI guarantees
 
-### PHP
-- **Strict types**: Every PHP file must start with `declare(strict_types=1);`
-- **File header**: Every PHP file must have a PHPDoc header block with `@see`, `@copyright`, `@license`, `@author`
-- **Indentation**: Use tabs, not spaces
-- **Line endings**: Unix (LF)
-- **Classes**: Always `final`; use `readonly` where appropriate for immutability
-- **Interfaces**: Named `{ClassName}Interface` (e.g., `PipelineInterface`)
-- **Namespace**: `Webify\Canvas\` mapped to `src/` via PSR-4
-- **File naming**: PascalCase matching the class name (e.g., `PhpTemplateRenderer.php`)
-- **Directory structure**:
-  - `src/` — PHP source code
-  - `src/Exception/` — Exception classes (static factory methods, no public constructors)
-  - `src/Service/` — Service classes
-  - `src/Provider/` — DI service providers
-  - `templates/` — PHP template files
-  - `assets/` — the theme's front-end source, **committed as-is**: `css/`
-    (`style.css`, `admin.css`), `js/` (`app.js`), `static/` (the icon sprite),
-    `vendor/` (the Alpine ESM build) and `assets.php` (the import map, which the
-    publisher never copies to the web root)
-- **Comparisons**: Use Yoda style (`'value' === $var`)
-- **Short echo tags**: Use `<?=` not `<?php echo`
-- **Imports**: Grouped by type (classes, functions, constants)
-- **Formatter**: PHP-CS-Fixer with PSR-12 + PhpCsFixer presets + PHP 8.4 migration rules
-
-### Templates
-- Plain PHP files (`.php`) — no Twig, Blade, or other engines
-- Use `include` with `extract()` and output buffering
-- Templates receive a `$view` variable by default
-- Layout templates go in `templates/layouts/` (public) and `templates/admin/layouts/` (admin)
-- Fragments live beside the template that composes them, prefixed with `_`, and
-  are composed with `$view->partial('_<name>', $data)`
+`.github/workflows/pull-request-checks.yml` runs the shared PR checks, the dev
+toolchain (`npm ci && npm run check`), and an "assets are source" job. That job
+fails if a bundler configuration (`vite.config.*`, `webpack.config.*`, `dist/`)
+reappears or if a shipped asset is missing. `package.json` is allowed because
+it exists only for the dev toolchain; do not add a build script that writes into
+`assets/`.

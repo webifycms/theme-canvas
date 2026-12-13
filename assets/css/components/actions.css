@@ -1,0 +1,66 @@
+/*
+ * The quick-action list: a short row of shortcuts, each with a tinted icon
+ * and an arrow that appears on hover.
+ */
+
+.canvas-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.canvas-action {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-3);
+    padding: var(--canvas-space-2);
+    border-radius: var(--canvas-radius-md);
+    color: var(--canvas-text-muted);
+    transition:
+        background-color var(--canvas-duration-fast) var(--canvas-ease),
+        color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-action:hover {
+    color: var(--canvas-text);
+    background-color: var(--canvas-hover);
+}
+
+.canvas-action:focus-visible {
+    outline: 2px solid var(--canvas-ring);
+    outline-offset: 1px;
+}
+
+.canvas-action__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.2rem;
+    block-size: 2.2rem;
+    flex-shrink: 0;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-sm);
+    color: var(--canvas-text-muted);
+    background-color: var(--canvas-glass-bg-soft);
+}
+
+.canvas-action__label {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--canvas-text-base);
+    font-weight: var(--canvas-weight-medium);
+}
+
+.canvas-action__arrow {
+    color: var(--canvas-text-soft);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+        opacity var(--canvas-duration-fast) var(--canvas-ease),
+        transform var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-action:hover .canvas-action__arrow,
+.canvas-action:focus-visible .canvas-action__arrow {
+    opacity: 1;
+    transform: translateX(0);
+}

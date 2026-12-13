@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title data-webify-region="document-head">WebifyCMS Admin</title>
+		<meta name="description" content="The WebifyCMS administration." />
+
+		<!--
+		The mode is chosen here, before the stylesheet is read, so the first
+		frame is already light or dark. Without this the page would paint light
+		and then flip, which is a visible flash.
+	-->
+		<script>
+			(function () {
+				var root = document.documentElement;
+				var mode = null;
+
+				try {
+					var saved = localStorage.getItem('canvas:theme');
+
+					if ('light' === saved || 'dark' === saved) {
+						mode = saved;
+					}
+				} catch (error) {
+					/* Storage can be blocked; the system setting is still read. */
+				}
+
+				if (!mode) {
+					mode = window.matchMedia('(prefers-color-scheme: dark)').matches
+						? 'dark'
+						: 'light';
+				}
+
+				root.dataset.theme = mode;
+				root.style.colorScheme = mode;
+			})();
+		</script>
+
+		<link rel="icon" href="assets/img/logo.png" type="image/png" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body>
+		<template data-webify-include="icons"></template>
+
+		<a class="canvas-skip-link" href="#main">Skip to content</a>
+
+		<!-- The neutral background behind every surface. It takes no clicks. -->
+		<div class="canvas-ambient" aria-hidden="true"></div>
+
+		<div class="canvas-shell" id="canvas-shell">
+			<template data-webify-include="admin/topbar"></template>
+
+			<main class="canvas-main" id="main" data-webify-region="content"></main>
+
+			<template data-webify-include="admin/footer"></template>
+		</div>
+
+		<!--
+		The app drawer sits outside the page frame so the frame can be made
+		inert while the drawer is open.
+	-->
+		<template data-webify-include="admin/drawer"></template>
+
+		<script type="module" src="assets/js/main.js"></script>
+	</body>
+</html>

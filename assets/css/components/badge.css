@@ -1,0 +1,45 @@
+/*
+ * Small status labels. The tint carries the meaning and the text stays dark
+ * enough to read in both modes.
+ */
+
+.canvas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--canvas-radius-full);
+    font-size: var(--canvas-text-xs);
+    font-weight: var(--canvas-weight-semibold);
+    line-height: var(--canvas-leading-snug);
+    white-space: nowrap;
+    color: var(--canvas-text-muted);
+    background-color: var(--canvas-hover);
+}
+
+.canvas-badge--accent {
+    color: var(--canvas-accent);
+    background-color: var(--canvas-accent-soft);
+}
+
+.canvas-badge--success {
+    color: var(--canvas-success);
+    background-color: var(--canvas-success-soft);
+}
+
+.canvas-badge--warning {
+    color: var(--canvas-warning);
+    background-color: var(--canvas-warning-soft);
+}
+
+.canvas-badge--danger {
+    color: var(--canvas-danger);
+    background-color: var(--canvas-danger-soft);
+}
+
+.canvas-badge__dot {
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-radius: 50%;
+    background-color: currentcolor;
+}

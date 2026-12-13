@@ -1,0 +1,219 @@
+<header class="canvas-topbar">
+	<div class="canvas-topbar__inner canvas-glass">
+		<a class="canvas-brand" href="/administration" aria-label="WebifyCMS, go to the dashboard">
+			<img class="canvas-brand__logo" src="assets/img/logo.png" alt="WebifyCMS" />
+		</a>
+
+		<div class="canvas-topbar__search" x-data="searchBox()" @keydown.escape.prevent="close()">
+			<div class="canvas-search">
+				<svg class="canvas-icon canvas-search__icon" aria-hidden="true">
+					<use href="#icon-search"></use>
+				</svg>
+				<label class="canvas-visually-hidden" for="site-search"
+					>Search the administration</label
+				>
+				<input
+					class="canvas-search__input"
+					id="site-search"
+					type="search"
+					placeholder="Search modules and content"
+					autocomplete="off"
+					spellcheck="false"
+					role="combobox"
+					aria-controls="search-results"
+					aria-autocomplete="list"
+					:aria-expanded="isOpen ? 'true' : 'false'"
+					:aria-activedescendant="activeId"
+					x-ref="input"
+					x-model="query"
+					@input="refresh()"
+					@focus="open()"
+					@keydown.arrow-down.prevent="move(1)"
+					@keydown.arrow-up.prevent="move(-1)"
+					@keydown.enter.prevent="choose()"
+				/>
+				<kbd class="canvas-search__kbd" x-text="shortcutLabel">Ctrl K</kbd>
+			</div>
+
+			<div
+				class="canvas-search__results canvas-glass canvas-glass--solid"
+				x-show="isOpen"
+				x-cloak
+			>
+				<div id="search-results" role="listbox" aria-label="Modules" x-ref="results">
+					<template x-for="(app, index) in results" :key="app.id">
+						<a
+							class="canvas-search__option"
+							role="option"
+							:id="'search-option-' + index"
+							:aria-selected="index === activeIndex ? 'true' : 'false'"
+							:class="index === activeIndex ? 'is-active' : ''"
+							:href="app.href"
+							@click.prevent="choose(index)"
+							@mouseenter="activeIndex = index"
+						>
+							<span class="canvas-search__option-icon" aria-hidden="true">
+								<svg class="canvas-icon canvas-icon--sm">
+									<use :href="'#icon-' + app.icon"></use>
+								</svg>
+							</span>
+							<span class="canvas-search__option-text">
+								<span x-text="app.name"></span>
+								<span
+									class="canvas-search__option-desc"
+									x-text="app.description"
+								></span>
+							</span>
+							<span
+								class="canvas-search__option-badge"
+								x-show="app.badge"
+								x-text="app.badge"
+							></span>
+						</a>
+					</template>
+				</div>
+				<p class="canvas-search__empty" x-show="0 === results.length">
+					No modules match “<span x-text="query"></span>”.
+				</p>
+			</div>
+		</div>
+
+		<div class="canvas-topbar__actions" x-data>
+			<button
+				class="canvas-icon-btn canvas-icon-btn--lg"
+				type="button"
+				aria-label="Open the app drawer"
+				aria-haspopup="dialog"
+				aria-controls="app-drawer-panel"
+				@click="$store.appDrawer.open($el)"
+			>
+				<svg class="canvas-icon canvas-icon--lg" aria-hidden="true">
+					<use href="#icon-layout-grid"></use>
+				</svg>
+			</button>
+
+			<button
+				class="canvas-switch"
+				type="button"
+				role="switch"
+				:aria-checked="$store.theme.isDark ? 'true' : 'false'"
+				:aria-label="$store.theme.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+				@click="$store.theme.toggle()"
+			>
+				<span class="canvas-switch__icon canvas-switch__icon--sun" aria-hidden="true">
+					<svg class="canvas-icon"><use href="#icon-sun"></use></svg>
+				</span>
+				<span class="canvas-switch__icon canvas-switch__icon--moon" aria-hidden="true">
+					<svg class="canvas-icon"><use href="#icon-moon"></use></svg>
+				</span>
+				<span class="canvas-switch__thumb" aria-hidden="true"></span>
+			</button>
+
+			<div class="canvas-user" x-data="userMenu()" @keydown.escape.stop.prevent="close(true)">
+				<button
+					class="canvas-user__trigger"
+					type="button"
+					aria-haspopup="menu"
+					aria-controls="user-menu"
+					:aria-expanded="isOpen ? 'true' : 'false'"
+					x-ref="trigger"
+					@click="toggle()"
+					@keydown.arrow-down.prevent="move(1)"
+					@keydown.arrow-up.prevent="move(-1)"
+				>
+					<img
+						class="canvas-avatar"
+						src="assets/img/avatar.svg"
+						alt=""
+						width="36"
+						height="36"
+					/>
+					<span class="canvas-user__meta">
+						<span class="canvas-user__name">Ava Bennett</span>
+						<span class="canvas-user__role">Administrator</span>
+					</span>
+					<svg
+						class="canvas-icon canvas-icon--xs canvas-user__chevron"
+						aria-hidden="true"
+					>
+						<use href="#icon-chevron-down"></use>
+					</svg>
+				</button>
+
+				<div
+					class="canvas-user__menu canvas-glass canvas-glass--solid"
+					id="user-menu"
+					role="menu"
+					aria-label="Account"
+					x-ref="menu"
+					x-show="isOpen"
+					x-cloak
+				>
+					<div class="canvas-user__menu-head">
+						<img
+							class="canvas-avatar canvas-avatar--lg"
+							src="assets/img/avatar.svg"
+							alt=""
+							width="44"
+							height="44"
+						/>
+						<div>
+							<p class="canvas-user__menu-title">Ava Bennett</p>
+							<p class="canvas-user__menu-email">ava@webifycms.dev</p>
+						</div>
+					</div>
+
+					<div class="canvas-user__menu-group">
+						<a
+							class="canvas-user__item"
+							href="#profile"
+							role="menuitem"
+							@click="close()"
+						>
+							<svg class="canvas-icon" aria-hidden="true">
+								<use href="#icon-user"></use>
+							</svg>
+							<span>Your profile</span>
+						</a>
+						<a
+							class="canvas-user__item"
+							href="#settings"
+							role="menuitem"
+							@click="close()"
+						>
+							<svg class="canvas-icon" aria-hidden="true">
+								<use href="#icon-settings"></use>
+							</svg>
+							<span>Account settings</span>
+						</a>
+						<a
+							class="canvas-user__item"
+							href="#notifications"
+							role="menuitem"
+							@click="close()"
+						>
+							<svg class="canvas-icon" aria-hidden="true">
+								<use href="#icon-bell"></use>
+							</svg>
+							<span>Notifications</span>
+						</a>
+					</div>
+
+					<div class="canvas-user__menu-group">
+						<a
+							class="canvas-user__item canvas-user__item--danger"
+							href="#sign-out"
+							role="menuitem"
+							@click="close()"
+						>
+							<svg class="canvas-icon" aria-hidden="true">
+								<use href="#icon-log-out"></use>
+							</svg>
+							<span>Sign out</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
