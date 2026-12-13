@@ -1,0 +1,37 @@
+/*
+ * Shared text styles. Each name says what the text is for, so a new page can
+ * reuse it without copying font sizes around.
+ */
+
+.canvas-eyebrow {
+    font-size: var(--canvas-text-xs);
+    font-weight: var(--canvas-weight-semibold);
+    letter-spacing: var(--canvas-tracking-wide);
+    text-transform: uppercase;
+    color: var(--canvas-text-soft);
+}
+
+.canvas-heading {
+    font-size: var(--canvas-text-xl);
+    font-weight: var(--canvas-weight-semibold);
+    line-height: var(--canvas-leading-tight);
+    letter-spacing: -0.01em;
+}
+
+.canvas-title {
+    font-size: var(--canvas-text-lg);
+    font-weight: var(--canvas-weight-semibold);
+    line-height: var(--canvas-leading-tight);
+}
+
+.canvas-muted {
+    color: var(--canvas-text-muted);
+}
+
+.canvas-subtle {
+    color: var(--canvas-text-soft);
+}
+
+.canvas-numeric {
+    font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,59 @@
+/*
+ * The activity list. The dots are joined by a hairline so the entries read as
+ * one stream rather than four unrelated lines.
+ */
+
+.canvas-timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+.canvas-timeline__item {
+    position: relative;
+    display: flex;
+    gap: var(--canvas-space-3);
+    padding-block: var(--canvas-space-2) var(--canvas-space-3);
+}
+
+.canvas-timeline__item:last-child {
+    padding-block-end: 0;
+}
+
+.canvas-timeline__item::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 1.1rem;
+    inset-block-end: -0.1rem;
+    inset-inline-start: 0.29rem;
+    inline-size: 1px;
+    background-color: var(--canvas-border);
+}
+
+.canvas-timeline__item:last-child::before {
+    display: none;
+}
+
+.canvas-timeline__dot {
+    position: relative;
+    z-index: 1;
+    inline-size: 0.62rem;
+    block-size: 0.62rem;
+    flex-shrink: 0;
+    margin-block-start: 0.38rem;
+    border-radius: 50%;
+    background-color: var(--canvas-accent);
+    box-shadow: 0 0 0 3px var(--canvas-accent-soft);
+}
+
+.canvas-timeline__text {
+    font-size: var(--canvas-text-sm);
+    font-weight: var(--canvas-weight-medium);
+    line-height: var(--canvas-leading-snug);
+    color: var(--canvas-text);
+}
+
+.canvas-timeline__time {
+    margin-block-start: 0.1rem;
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-soft);
+}

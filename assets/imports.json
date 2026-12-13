@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "alpinejs": "js/vendor/alpine.esm.js"
+  }
+}

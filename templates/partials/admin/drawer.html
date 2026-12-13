@@ -1,0 +1,99 @@
+<div class="canvas-drawer" x-data :class="$store.appDrawer.isOpen ? 'is-open' : ''">
+	<div class="canvas-drawer__scrim" aria-hidden="true" @click="$store.appDrawer.close()"></div>
+
+	<section
+		class="canvas-drawer__panel"
+		id="app-drawer-panel"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="app-drawer-title"
+		tabindex="-1"
+		x-data="drawerPanel()"
+		x-ref="panel"
+		@keydown.escape.stop.prevent="clearOrClose()"
+		@keydown.tab="trapFocus($event)"
+	>
+		<div class="canvas-drawer__header">
+			<div>
+				<p class="canvas-eyebrow">Your workspace</p>
+				<h2 class="canvas-drawer__title" id="app-drawer-title">All apps</h2>
+				<p class="canvas-drawer__lead">
+					<span x-text="appCount"></span> modules are available on this site.
+				</p>
+			</div>
+			<button
+				class="canvas-icon-btn"
+				type="button"
+				aria-label="Close the app drawer"
+				@click="$store.appDrawer.close()"
+			>
+				<svg class="canvas-icon canvas-icon--lg" aria-hidden="true">
+					<use href="#icon-x"></use>
+				</svg>
+			</button>
+		</div>
+
+		<div class="canvas-drawer__search">
+			<div class="canvas-search">
+				<svg class="canvas-icon canvas-search__icon" aria-hidden="true">
+					<use href="#icon-search"></use>
+				</svg>
+				<label class="canvas-visually-hidden" for="drawer-search">Filter the modules</label>
+				<input
+					class="canvas-search__input"
+					id="drawer-search"
+					type="search"
+					placeholder="Filter modules"
+					autocomplete="off"
+					spellcheck="false"
+					data-drawer-search
+					x-ref="search"
+					x-model="query"
+				/>
+			</div>
+		</div>
+
+		<div class="canvas-drawer__body">
+			<div class="canvas-app-grid" x-show="0 < apps.length">
+				<template x-for="app in apps" :key="app.id">
+					<div class="canvas-app-grid__item">
+						<button
+							class="canvas-app"
+							type="button"
+							:data-accent="app.accent"
+							@click="launch(app)"
+						>
+							<span class="canvas-app__icon" aria-hidden="true">
+								<svg class="canvas-icon canvas-icon--lg">
+									<use :href="'#icon-' + app.icon"></use>
+								</svg>
+							</span>
+							<span class="canvas-app__name" x-text="app.name"></span>
+							<template x-if="app.badge">
+								<span class="canvas-app__badge" x-text="app.badge"></span>
+							</template>
+						</button>
+					</div>
+				</template>
+			</div>
+
+			<div class="canvas-drawer__empty" x-show="0 === apps.length">
+				<svg class="canvas-icon canvas-icon--xl" aria-hidden="true">
+					<use href="#icon-search"></use>
+				</svg>
+				<p class="canvas-title">No modules found</p>
+				<p class="canvas-muted">
+					Nothing matches “<span x-text="query"></span>”. Try a shorter word.
+				</p>
+			</div>
+		</div>
+
+		<div class="canvas-drawer__footer">
+			<span class="canvas-drawer__hint">
+				<span class="canvas-drawer__key">Esc</span>
+				<span>closes the drawer</span>
+			</span>
+			<span>Pick a module to open it.</span>
+		</div>
+	</section>
+</div>

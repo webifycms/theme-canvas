@@ -1,0 +1,83 @@
+/*
+ * The recent-content table. It scrolls sideways only when it truly has to;
+ * the "updated" column drops away on narrow screens to keep the title and
+ * status readable.
+ */
+
+.canvas-table__wrap {
+    overflow-x: auto;
+    margin-inline: calc(var(--canvas-space-1) * -1);
+    padding-inline: var(--canvas-space-1);
+}
+
+.canvas-table {
+    inline-size: 100%;
+    font-size: var(--canvas-text-base);
+}
+
+.canvas-table th {
+    padding: var(--canvas-space-2) var(--canvas-space-3);
+    border-block-end: 1px solid var(--canvas-border);
+    font-size: 0.68rem;
+    font-weight: var(--canvas-weight-semibold);
+    letter-spacing: var(--canvas-tracking-wide);
+    text-transform: uppercase;
+    text-align: start;
+    color: var(--canvas-text-soft);
+    white-space: nowrap;
+}
+
+.canvas-table td {
+    padding: var(--canvas-space-3);
+    border-block-end: 1px solid var(--canvas-border);
+    vertical-align: middle;
+}
+
+.canvas-table tbody tr:last-child td {
+    border-block-end: 0;
+}
+
+.canvas-table tbody tr {
+    transition: background-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-table tbody tr:hover {
+    background-color: var(--canvas-hover);
+}
+
+.canvas-table__title {
+    display: block;
+    font-weight: var(--canvas-weight-semibold);
+    line-height: var(--canvas-leading-snug);
+    color: var(--canvas-text);
+    transition: color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-table__title:hover {
+    color: var(--canvas-accent);
+}
+
+.canvas-table__meta {
+    display: block;
+    margin-block-start: 0.1rem;
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-soft);
+}
+
+.canvas-table__muted {
+    color: var(--canvas-text-soft);
+    font-size: var(--canvas-text-sm);
+    white-space: nowrap;
+}
+
+.canvas-table__actions {
+    inline-size: 1%;
+    text-align: end;
+    white-space: nowrap;
+}
+
+@media (max-width: 44rem) {
+    .canvas-table__hide-sm {
+        display: none;
+    }
+}

@@ -1,0 +1,113 @@
+/*
+ * One module in the app drawer: a tinted icon above the module name.
+ *
+ * The grid is a wrapping flex row centred on both axes. Its width is exactly
+ * six tiles and five gaps, so a seventh tile starts a new row no matter how
+ * wide the drawer gets.
+ */
+
+.canvas-app-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: var(--canvas-tile-gap);
+    inline-size: 100%;
+    max-inline-size: calc(var(--canvas-tile-size) * 6 + var(--canvas-tile-gap) * 5 + 1px);
+    margin: auto;
+}
+
+.canvas-app-grid__item {
+    inline-size: var(--canvas-tile-size);
+}
+
+.canvas-app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--canvas-space-2);
+    inline-size: 100%;
+    padding: var(--canvas-space-3) var(--canvas-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--canvas-radius-lg);
+    text-align: center;
+    color: var(--canvas-text);
+    transition:
+        transform var(--canvas-duration) var(--canvas-ease),
+        background-color var(--canvas-duration) var(--canvas-ease),
+        border-color var(--canvas-duration) var(--canvas-ease),
+        box-shadow var(--canvas-duration) var(--canvas-ease);
+}
+
+.canvas-app:hover {
+    background-color: var(--canvas-glass-bg-soft);
+    border-color: var(--canvas-border);
+    box-shadow: var(--canvas-glass-inner);
+    transform: translateY(-3px);
+}
+
+.canvas-app:focus-visible {
+    outline: 2px solid var(--canvas-ring);
+    outline-offset: 2px;
+}
+
+.canvas-app__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3.1rem;
+    block-size: 3.1rem;
+    border: 1px solid var(--canvas-tint-strong, var(--canvas-border));
+    border-radius: var(--canvas-radius-lg);
+    color: var(--canvas-tint, var(--canvas-accent));
+    background-image: linear-gradient(
+        150deg,
+        var(--canvas-tint-soft, var(--canvas-accent-soft)),
+        transparent 78%
+    );
+    transition:
+        transform var(--canvas-duration) var(--canvas-ease-spring),
+        box-shadow var(--canvas-duration) var(--canvas-ease);
+}
+
+.canvas-app:hover .canvas-app__icon {
+    transform: scale(1.06) rotate(-3deg);
+    box-shadow: 0 12px 24px -16px var(--canvas-tint, var(--canvas-accent));
+}
+
+.canvas-app__name {
+    font-size: var(--canvas-text-sm);
+    font-weight: var(--canvas-weight-semibold);
+    line-height: 1.3;
+}
+
+.canvas-app__badge {
+    position: absolute;
+    inset-block-start: var(--canvas-space-2);
+    inset-inline-end: var(--canvas-space-2);
+    min-inline-size: 1.15rem;
+    padding: 0.05rem 0.3rem;
+    border-radius: var(--canvas-radius-full);
+    font-size: 0.65rem;
+    font-weight: var(--canvas-weight-bold);
+    line-height: 1.5;
+    color: var(--canvas-accent-contrast);
+    background-color: var(--canvas-accent);
+    box-shadow: 0 4px 10px -8px rgb(17, 24, 39, 0.35);
+}
+
+@media (max-width: 48rem) {
+    .canvas-app-grid {
+        --canvas-tile-size: 5.4rem;
+        --canvas-tile-gap: 0.5rem;
+    }
+
+    .canvas-app__icon {
+        inline-size: 2.7rem;
+        block-size: 2.7rem;
+    }
+
+    .canvas-app__name {
+        font-size: var(--canvas-text-xs);
+    }
+}

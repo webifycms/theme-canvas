@@ -1,0 +1,153 @@
+/*
+ * The search field and its result list. The field is a pill with room for the
+ * icon, the typing area and the shortcut hint; results open directly beneath
+ * it on the same glass surface as the rest of the top bar.
+ */
+
+.canvas-search {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-2);
+    padding: 0.3rem 0.5rem 0.3rem 0.85rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-full);
+    background-color: var(--canvas-input-bg);
+    box-shadow: var(--canvas-glass-inner);
+    transition:
+        border-color var(--canvas-duration-fast) var(--canvas-ease),
+        box-shadow var(--canvas-duration-fast) var(--canvas-ease),
+        background-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-search:focus-within {
+    border-color: var(--canvas-accent);
+    box-shadow:
+        0 0 0 3px var(--canvas-accent-soft),
+        var(--canvas-glass-inner);
+}
+
+.canvas-search__icon {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    color: var(--canvas-text-soft);
+}
+
+.canvas-search__input {
+    flex: 1;
+    min-width: 0;
+    padding-block: 0.3rem;
+    border: 0;
+    background: transparent;
+    font-size: var(--canvas-text-base);
+    color: var(--canvas-text);
+}
+
+.canvas-search__input::placeholder {
+    color: var(--canvas-text-soft);
+}
+
+.canvas-search__input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.canvas-search__input:focus-visible {
+    outline: none;
+}
+
+.canvas-search__kbd {
+    flex-shrink: 0;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-sm);
+    font-family: var(--canvas-font-mono);
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--canvas-text-soft);
+    background-color: var(--canvas-glass-bg-soft);
+}
+
+.canvas-search__results {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline: 0;
+    z-index: var(--canvas-z-popover);
+    max-height: min(24rem, 60vh);
+    padding: var(--canvas-space-2);
+    overflow-y: auto;
+    border-radius: var(--canvas-radius-lg);
+    box-shadow: var(--canvas-shadow-pop), var(--canvas-glass-inner);
+}
+
+.canvas-search__option {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-3);
+    padding: var(--canvas-space-2) var(--canvas-space-3);
+    border-radius: var(--canvas-radius-md);
+    color: var(--canvas-text);
+    transition: background-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-search__option.is-active,
+.canvas-search__option:hover {
+    background-color: var(--canvas-hover);
+}
+
+.canvas-search__option:focus-visible {
+    outline: 2px solid var(--canvas-ring);
+    outline-offset: -2px;
+}
+
+.canvas-search__option-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    flex-shrink: 0;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-sm);
+    color: var(--canvas-text-muted);
+    background-color: var(--canvas-glass-bg-soft);
+}
+
+.canvas-search__option-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: var(--canvas-leading-snug);
+}
+
+.canvas-search__option-text > span:first-child {
+    font-size: var(--canvas-text-base);
+    font-weight: var(--canvas-weight-semibold);
+}
+
+.canvas-search__option-desc {
+    overflow: hidden;
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.canvas-search__option-badge {
+    margin-inline-start: auto;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--canvas-radius-full);
+    font-size: var(--canvas-text-xs);
+    font-weight: var(--canvas-weight-semibold);
+    color: var(--canvas-accent);
+    background-color: var(--canvas-accent-soft);
+}
+
+.canvas-search__empty {
+    padding: var(--canvas-space-4) var(--canvas-space-3);
+    font-size: var(--canvas-text-sm);
+    color: var(--canvas-text-muted);
+}
+
+@media (max-width: 48rem) {
+    .canvas-search__kbd {
+        display: none;
+    }
+}

@@ -1,0 +1,21 @@
+# phpstorm project files
+/.idea
+
+# vscode project files
+/.vscode
+
+# windows thumbnail cache
+Thumbs.db
+
+# Mac DS_Store Files
+.DS_Store
+
+# composer
+/vendor/
+composer.phar
+composer.local.json
+composer.local.lock
+
+# dev-only tooling
+/node_modules/
+/.stylelintcache

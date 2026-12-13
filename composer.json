@@ -1,0 +1,13 @@
+{
+  "name": "webifycms/theme-canvas",
+  "description": "The official WebifyCMS default and base theme, a clean foundation for building anything.",
+  "type": "webifycms-theme",
+  "authors": [
+    {
+      "name": "Mohammed Shifreen",
+      "email": "mshifreen@gmail.com"
+    }
+  ],
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

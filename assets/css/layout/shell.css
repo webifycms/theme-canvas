@@ -1,0 +1,86 @@
+/*
+ * The page frame: a column with a top bar, the content, and a quiet footer.
+ * There is no sidebar; every destination lives in the app drawer.
+ */
+
+.canvas-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+.canvas-skip-link {
+    position: absolute;
+    inset-block-start: var(--canvas-space-3);
+    inset-inline-start: var(--canvas-space-3);
+    z-index: calc(var(--canvas-z-drawer) + 1);
+    padding: var(--canvas-space-2) var(--canvas-space-4);
+    border-radius: var(--canvas-radius-md);
+    background: var(--canvas-surface-solid);
+    color: var(--canvas-text);
+    font-weight: var(--canvas-weight-semibold);
+    box-shadow: var(--canvas-shadow-pop);
+    transform: translateY(-160%);
+    transition: transform var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--canvas-accent);
+    outline-offset: 2px;
+}
+
+.canvas-main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--canvas-content-max);
+    margin-inline: auto;
+    padding: var(--canvas-space-4) var(--canvas-gutter) var(--canvas-space-9);
+}
+
+.canvas-footer {
+    width: 100%;
+    max-width: var(--canvas-content-max);
+    margin-inline: auto;
+    padding: 0 var(--canvas-gutter) var(--canvas-space-6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--canvas-space-3);
+    font-size: var(--canvas-text-sm);
+    color: var(--canvas-text-soft);
+}
+
+.canvas-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--canvas-space-4);
+}
+
+.canvas-footer a {
+    color: var(--canvas-text-muted);
+    transition: color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-footer a:hover {
+    color: var(--canvas-accent);
+}
+
+/*
+ * The plain background behind the page. It stays neutral so the content and
+ * status colours stand out without competing with decoration.
+ */
+.canvas-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: var(--canvas-bg);
+}
+
+.canvas-ambient__orb {
+    display: none;
+}

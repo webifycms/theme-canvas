@@ -1,0 +1,169 @@
+/*
+ * The account control in the top bar and the menu it opens. The trigger stays
+ * a small glass pill; the menu is anchored to its trailing edge so it never
+ * runs off the screen.
+ */
+
+.canvas-user {
+    position: relative;
+    margin-inline-start: var(--canvas-space-1);
+}
+
+.canvas-user__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-2);
+    padding: 0.25rem 0.45rem 0.25rem 0.25rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-full);
+    background-color: var(--canvas-glass-bg-soft);
+    box-shadow: var(--canvas-glass-inner);
+    transition:
+        background-color var(--canvas-duration-fast) var(--canvas-ease),
+        border-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-user__trigger:hover {
+    background-color: var(--canvas-hover);
+}
+
+.canvas-user__trigger:focus-visible {
+    outline: 2px solid var(--canvas-ring);
+    outline-offset: 2px;
+}
+
+.canvas-user__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    line-height: 1.15;
+}
+
+.canvas-user__name {
+    font-size: var(--canvas-text-sm);
+    font-weight: var(--canvas-weight-semibold);
+    white-space: nowrap;
+}
+
+.canvas-user__role {
+    font-size: 0.68rem;
+    color: var(--canvas-text-soft);
+    white-space: nowrap;
+}
+
+.canvas-user__chevron {
+    color: var(--canvas-text-soft);
+    transition: transform var(--canvas-duration) var(--canvas-ease);
+}
+
+.canvas-user__trigger[aria-expanded='true'] .canvas-user__chevron {
+    transform: rotate(180deg);
+}
+
+.canvas-user__menu {
+    position: absolute;
+    inset-block-start: calc(100% + 0.6rem);
+    inset-inline-end: 0;
+    z-index: var(--canvas-z-popover);
+    width: 18.5rem;
+    padding: var(--canvas-space-2);
+    border-radius: var(--canvas-radius-lg);
+    box-shadow: var(--canvas-shadow-pop), var(--canvas-glass-inner);
+    transform-origin: top right;
+    animation: canvas-menu-in var(--canvas-duration) var(--canvas-ease) both;
+}
+
+@keyframes canvas-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+}
+
+.canvas-user__menu-head {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-3);
+    padding: var(--canvas-space-2) var(--canvas-space-2) var(--canvas-space-3);
+    border-block-end: 1px solid var(--canvas-border);
+    margin-block-end: var(--canvas-space-2);
+}
+
+.canvas-user__menu-title {
+    font-size: var(--canvas-text-base);
+    font-weight: var(--canvas-weight-semibold);
+    line-height: var(--canvas-leading-snug);
+}
+
+.canvas-user__menu-email {
+    overflow: hidden;
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.canvas-user__menu-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.canvas-user__menu-group + .canvas-user__menu-group {
+    margin-block-start: var(--canvas-space-2);
+    padding-block-start: var(--canvas-space-2);
+    border-block-start: 1px solid var(--canvas-border);
+}
+
+.canvas-user__item {
+    display: flex;
+    align-items: center;
+    gap: var(--canvas-space-3);
+    padding: var(--canvas-space-2) var(--canvas-space-3);
+    border-radius: var(--canvas-radius-sm);
+    font-size: var(--canvas-text-base);
+    color: var(--canvas-text-muted);
+    transition:
+        color var(--canvas-duration-fast) var(--canvas-ease),
+        background-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-user__item .canvas-icon {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    color: var(--canvas-text-soft);
+}
+
+.canvas-user__item:hover,
+.canvas-user__item:focus-visible {
+    color: var(--canvas-text);
+    background-color: var(--canvas-hover);
+    outline: none;
+}
+
+.canvas-user__item:hover .canvas-icon,
+.canvas-user__item:focus-visible .canvas-icon {
+    color: var(--canvas-accent);
+}
+
+.canvas-user__item--danger,
+.canvas-user__item--danger .canvas-icon {
+    color: var(--canvas-danger);
+}
+
+.canvas-user__item--danger:hover,
+.canvas-user__item--danger:focus-visible {
+    color: var(--canvas-danger);
+    background-color: var(--canvas-danger-soft);
+}
+
+@media (max-width: 62rem) {
+    .canvas-user__meta {
+        display: none;
+    }
+
+    .canvas-user__trigger {
+        padding: 0.25rem;
+    }
+}

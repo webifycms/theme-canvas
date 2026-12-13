@@ -1,0 +1,121 @@
+/*
+ * The traffic chart. It is a hand-drawn SVG line with a gradient area under
+ * it, so it needs no chart library and follows the page colours.
+ */
+
+.canvas-chart__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--canvas-space-2);
+    margin-block-end: var(--canvas-space-3);
+}
+
+.canvas-chart__total {
+    font-size: clamp(1.65rem, 1.3rem + 1vw, 2rem);
+    font-weight: var(--canvas-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.canvas-chart__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-size: var(--canvas-text-xs);
+    font-weight: var(--canvas-weight-semibold);
+}
+
+.canvas-chart__delta.is-up {
+    color: var(--canvas-success);
+}
+
+.canvas-chart__delta.is-down {
+    color: var(--canvas-danger);
+}
+
+.canvas-chart__caption {
+    font-size: var(--canvas-text-sm);
+    color: var(--canvas-text-soft);
+}
+
+.canvas-chart {
+    position: relative;
+    margin-block: var(--canvas-space-2) var(--canvas-space-3);
+}
+
+.canvas-chart__canvas {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+}
+
+.canvas-chart__grid line {
+    stroke: var(--canvas-chart-grid);
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+}
+
+.canvas-chart__area {
+    fill: url('#canvas-chart-fill');
+}
+
+.canvas-chart__line {
+    fill: none;
+    stroke: var(--canvas-chart-line);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.canvas-chart__axis {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--canvas-space-2);
+    font-size: var(--canvas-text-xs);
+    color: var(--canvas-text-soft);
+}
+
+/* The small range picker in the chart header. */
+.canvas-segmented {
+    display: inline-flex;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border: 1px solid var(--canvas-border);
+    border-radius: var(--canvas-radius-full);
+    background-color: var(--canvas-glass-bg-soft);
+    box-shadow: var(--canvas-glass-inner);
+}
+
+.canvas-segmented__btn {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--canvas-radius-full);
+    font-size: var(--canvas-text-xs);
+    font-weight: var(--canvas-weight-semibold);
+    color: var(--canvas-text-soft);
+    transition:
+        color var(--canvas-duration-fast) var(--canvas-ease),
+        background-color var(--canvas-duration-fast) var(--canvas-ease);
+}
+
+.canvas-segmented__btn:hover {
+    color: var(--canvas-text);
+}
+
+.canvas-segmented__btn.is-active {
+    color: var(--canvas-text);
+    background-color: var(--canvas-surface-solid);
+    box-shadow: 0 1px 2px rgb(17, 24, 39, 0.08);
+}
+
+.canvas-segmented__btn:focus-visible {
+    outline: 2px solid var(--canvas-ring);
+    outline-offset: 1px;
+}
+
+@media (max-width: 36rem) {
+    .canvas-chart__axis {
+        font-size: 0.65rem;
+    }
+}

@@ -1,0 +1,16 @@
+/*
+ * The panel surface used across the admin: a solid, quiet fill with a clear
+ * edge and a small shadow. It stays readable on its own, without relying on
+ * colour or blur behind it.
+ */
+
+.canvas-glass {
+    background-color: var(--canvas-glass-bg);
+    border: 1px solid var(--canvas-border);
+    box-shadow: var(--canvas-shadow-card);
+}
+
+.canvas-glass--solid {
+    background-color: var(--canvas-popover-bg);
+    border-color: var(--canvas-border-strong);
+}

@@ -1,0 +1,25 @@
+{
+  "id": "canvas",
+  "name": "Canvas",
+  "version": "0.1.0-alpha",
+  "description": "The default WebifyCMS theme.",
+  "layouts": [
+    {
+      "identifier": "default",
+      "label": "Default",
+      "file": "layouts/default.html",
+      "regions": ["content"],
+      "templateTypes": ["page", "home"],
+      "default": true
+    },
+    {
+      "identifier": "admin",
+      "label": "Administration",
+      "file": "layouts/admin.html",
+      "regions": ["content"],
+      "templateTypes": ["dashboard", "administration"],
+      "requiredData": ["year"],
+      "default": false
+    }
+  ]
+}
