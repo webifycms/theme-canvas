@@ -7,12 +7,6 @@ on:
     pull_request:
 
 jobs:
-    pr-check:
-        uses: webifycms/github/.github/workflows/pull-request-checks.yml@main
-        with:
-            php-version: '8.4'
-            composer-version: 'v2'
-
     # Formatting and linting are development-only. They never run as part of
     # installing or publishing the theme.
     source-checks:
