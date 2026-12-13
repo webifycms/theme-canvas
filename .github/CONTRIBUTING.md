@@ -7,13 +7,14 @@
 
 ## ⚖️ Developer Certificate of Origin (DCO)
 
-To keep WebifyCMS open, secure, and legally clean, we use a **Developer Certificate of Origin (DCO)** 
-instead of a complex contributor agreement. 
+To keep WebifyCMS open, secure, and legally clean, we use a **Developer Certificate of Origin (DCO)**
+instead of a complex contributor agreement.
 
 By contributing to this project, you certify that you have the right to submit the code
 under the project's open-source license.
 
 ### How to Sign Your Work
+
 All you need to do is sign off on your git commits.
 You can do this automatically by adding the `-s` flag when you commit:
 
@@ -24,8 +25,8 @@ git commit -s -m "Your meaningful commit message"
 This automatically appends a line to your commit message like this:
 `Signed-off-by: Your Name <your.email@example.com>`
 
-*Note: Pull Requests with unsigned commits cannot be merged. If you forget to sign a commit,
-you can fix it using `git commit --amend -s` before pushing.*
+_Note: Pull Requests with unsigned commits cannot be merged. If you forget to sign a commit,
+you can fix it using `git commit --amend -s` before pushing._
 
 ---
 
@@ -33,7 +34,7 @@ you can fix it using `git commit --amend -s` before pushing.*
 
 ### Prerequisites
 
-* An environment capable of running Docker or Docker Desktop.
+- An environment capable of running Docker or Docker Desktop.
 
 ### 1. Installation
 
@@ -51,7 +52,7 @@ cd app && cp .env.example .env
 Open the newly created `.env` file and adjust the values for your local setup.
 Set the environment for local work; debugging is switched on automatically:
 
-* `APP_ENV=development`
+- `APP_ENV=development`
 
 Add your configured `APP_BASE_URL` value to your local system's host file if you are using a custom local domain.
 
