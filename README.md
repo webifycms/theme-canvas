@@ -1,7 +1,6 @@
 # WebifyCMS Theme Canvas (Base & Default theme)
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE.md)
-[![Version](https://img.shields.io/badge/version-0.1.0--alpha-orange)](https://github.com/webifycms/theme-canvas)
 [![Type](https://img.shields.io/badge/type-theme-purple)](https://webifycms.com)
 
 The official WebifyCMS base and default theme, a clean foundation for building anything.
