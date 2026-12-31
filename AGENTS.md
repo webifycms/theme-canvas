@@ -16,7 +16,7 @@ This is **theme-canvas**, the default and base theme for WebifyCMS. It provides:
 **Tech stack:** hand-written CSS in ordered cascade layers, plain HTML, native
 ES modules. **No PHP, no bundler, no framework, no runtime build step.** The
 repository does carry a dev-only npm toolchain for formatting and linting; the
-theme itself ships no `node_modules` and needs no Node to install or run.https://uts.kiloapps.io/authorize?response_type=code&client_id=kilo-web&redirect_uri=https%3A%2F%2Fapp.kilo.ai%2Fapi%2Fauth%2Futs%2Fcallback&scope=uts%3Abrowser-session.read&resource=https%3A%2F%2Futs.kiloapps.io&state=PxpcIsh70lzRJbkFNrm_WadsEplpkmL0X2japLtYC18&code_challenge=k2wFFKMAmixz63aJX-M26eWluFlxZIMZ7u5sWvxoC4Y&code_challenge_method=S256
+theme itself ships no `node_modules` and needs no Node to install or run.
 
 ## Manifest & configuration
 
